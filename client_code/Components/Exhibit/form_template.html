@@ -1,0 +1,33 @@
+---
+custom_component: true
+properties: []
+toolbox_item:
+  title: Landing exhibit
+  group: HappenTown
+help_text: |
+  The landing hero's object: a page of borough minutes being read, the sentence that matters highlighted, and the
+  verdict stamp landing on it. Pure CSS animation (app.css, "exhibit"), visible without scripts, a fade under reduced motion.
+---
+<figure class="ex" aria-label="A page of borough council minutes. The reader highlights a café terrace request at 4517 Rue Saint-Denis and stamps it: affects your street.">
+  <div class="ex-sheet ex-back2" aria-hidden="true"></div>
+  <div class="ex-sheet ex-back1" aria-hidden="true"></div>
+  <div class="ex-sheet ex-front">
+    <div class="ex-head">
+      <span class="ex-seal" aria-hidden="true"><i class="ic ic-columns"></i></span>
+      <div class="ex-who"><b>Conseil d'arrondissement du Plateau-Mont-Royal</b><small>Procès-verbal, séance ordinaire</small></div>
+      <span class="ex-page">p. 214 / 388</span>
+    </div>
+    <div class="ex-body">
+      <p class="ex-p ex-dim"><b>20.02</b> Adoption du règlement modifiant le règlement sur la propreté et l'entretien des voies publiques.</p>
+      <p class="ex-p"><b>20.03</b> Ordonnance relative à l'occupation du domaine public : <mark class="ex-mark">autoriser un café-terrasse de 18 places devant le 4517, rue Saint-Denis</mark>, du 1er mai au 31 octobre. Toute personne intéressée peut transmettre ses commentaires écrits au secrétariat d'arrondissement.</p>
+      <p class="ex-p ex-dim"><b>20.04</b> Dérogation mineure pour l'immeuble situé au 1290, avenue du Mont-Royal Est, hauteur de la mezzanine.</p>
+      <p class="ex-p ex-dim ex-cut"><b>20.05</b> Abattage de deux frênes sur la rue Rachel Est, entre les rues Saint-Hubert et Saint-André.</p>
+    </div>
+    <div class="ex-stamp" aria-hidden="true"><span>Affects your street</span></div>
+    <div class="ex-scan" aria-hidden="true"></div>
+  </div>
+  <figcaption class="ex-note">
+    <span class="ex-note-ic" aria-hidden="true"><i class="ic ic-gavel"></i></span>
+    <span><b>Terrace permit, 18 seats</b><small>4517 Rue Saint-Denis, 120 m from your bistro. Comments close in 14 days.</small></span>
+  </figcaption>
+</figure>

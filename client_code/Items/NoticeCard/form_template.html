@@ -1,0 +1,18 @@
+<div class="nc-host">
+  <article class="nc" anvil:name="card">
+    <div class="nc-top">
+      <anvil-component type="HappenTown.Components.Stamp" name="stamp" bind:level="self.item['level']"></anvil-component>
+      <span class="nc-ref"><span class="nc-dot" anvil:name="dot" title="Unread"></span><anvil-component type="Label" name="ref" prop:role='["nc-ref-text"]'></anvil-component></span>
+    </div>
+    <a class="nc-title" anvil:name="link"><anvil-component type="Label" name="title" prop:role='["nc-title-text"]' bind:text="self.item['title']"></anvil-component></a>
+    <anvil-component type="Label" name="where" prop:role='["nc-where"]'></anvil-component>
+    <anvil-component type="Label" name="summary" prop:role='["nc-summary"]' bind:text="self.item['summary']"></anvil-component>
+    <div class="nc-foot">
+      <anvil-component type="Label" name="topic" prop:role='["tag"]' bind:text="self.item['topic_label']"></anvil-component>
+      <anvil-component type="Label" name="due" prop:role='["tag", "tag-due"]' bind:text="self.item['deadline_text']" bind:visible="bool(self.item['deadline_text'])"></anvil-component>
+      <anvil-component type="Label" name="demo" prop:text="Demo" prop:role='["tag", "tag-demo"]' bind:visible="self.item['demo']"></anvil-component>
+      <span class="ui-spacer"></span>
+      <anvil-component type="Button" name="save_button" prop:text="Save" prop:role='["btn", "btn-sm", "btn-ghost", "ic-bookmark", "save-btn"]'></anvil-component>
+    </div>
+  </article>
+</div>

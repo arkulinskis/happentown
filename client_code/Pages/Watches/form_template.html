@@ -1,0 +1,28 @@
+<anvil-form layout="HappenTown.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap">
+      <div class="ui-page-head ht-head">
+        <div>
+          <anvil-component type="Label" name="title" prop:text="Your watches" prop:role='["page-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub" prop:text="Each watch is a notice of interest: an address, a circle around it, and the topics you follow." prop:role='["page-sub"]'></anvil-component>
+        </div>
+        <div class="ui-row">
+          <anvil-component type="Button" name="new_button" prop:text="File a watch" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component>
+        </div>
+      </div>
+      <anvil-component type="RepeatingPanel" name="watches_panel" prop:item_template="HappenTown.Items.WatchCard" prop:role='["watch-list"]'></anvil-component>
+      <div class="ui-empty" anvil:name="empty">
+        <i class="ic ic-eye"></i>
+        <h2>No watches yet</h2>
+        <p>File one for your restaurant, your building or your home, or start from an example.</p>
+        <anvil-component type="RepeatingPanel" name="samples_panel" prop:item_template="HappenTown.Items.SampleButton" prop:role='["sample-list"]'></anvil-component>
+      </div>
+      <section class="wt-more" anvil:name="more">
+        <h2 class="wt-h">More examples to try</h2>
+        <p class="muted">Each one is a real street with fictional demo filings around it.</p>
+        <anvil-component type="RepeatingPanel" name="more_panel" prop:item_template="HappenTown.Items.SampleButton" prop:role='["sample-list"]'></anvil-component>
+      </section>
+      <anvil-component type="Label" name="limit" prop:role='["fine-print"]'></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>

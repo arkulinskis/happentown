@@ -1,0 +1,103 @@
+<anvil-form layout="HappenTown.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="page-landing">
+      <section class="lp-hero">
+        <div class="ui-wrap">
+          <div class="lp-copy">
+            <h1>Every page of the city, <em>read for you</em>.</h1>
+            <p class="lp-lead">Montréal and Riga publish thousands of pages of minutes, permits and zoning changes every year. HappenTown reads all of them and tells you when one reaches your street, your restaurant, your building or your hotel.</p>
+            <div class="lp-cta" anvil:name="guest_cta">
+              <a class="ui-btn primary lg" href="#auth/signup">File your first watch <i class="ic ic-arrow"></i></a>
+              <a class="ui-btn lg" href="#record">Browse the record</a>
+            </div>
+            <div class="lp-cta" anvil:name="member_cta">
+              <a class="ui-btn primary lg" href="#home">Open your docket <i class="ic ic-arrow"></i></a>
+              <a class="ui-btn lg" href="#record">Browse the record</a>
+            </div>
+            <div class="lp-proof">
+              <span><i class="ic ic-doc"></i><anvil-component type="Label" name="pages_label" prop:text="Thousands of pages read" prop:role='["inline"]'></anvil-component></span>
+              <span><i class="ic ic-globe"></i>Montréal and Riga</span>
+              <span><i class="ic ic-check"></i>Free to use</span>
+            </div>
+          </div>
+          <div class="lp-art">
+            <anvil-component type="HappenTown.Components.Exhibit" name="exhibit"></anvil-component>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="how">
+        <div class="ui-wrap">
+          <div class="lp-head"><h2>How a page reaches you</h2><p>Three steps, in the order they happen.</p></div>
+          <ol class="lp-order">
+            <li><h3>You file a watch</h3><p>An address, a radius, and what you care about: terraces, building permits, rental rules, roadworks, trees. Say who you are and the topics fill themselves in.</p></li>
+            <li><h3>The reader goes through everything</h3><p>Minutes, agendas, permit registers, bylaws and public notices from the city, its boroughs and committees, in French and in Latvian. Every agenda item is placed on the map and filed under a topic.</p></li>
+            <li><h3>You get the verdict</h3><p>Each item that reaches your watch lands on your docket with the exact sentence highlighted, the page number, the comment deadline and who to write to.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="lp-section lp-verdicts-sec">
+        <div class="ui-wrap lp-verdicts">
+          <div>
+            <h2>Three verdicts, so you know what to read first</h2>
+            <p class="muted">The reader weighs every finding against your watch: how far away it is, whether it is on a topic you follow, and who you are.</p>
+          </div>
+          <dl class="lp-verdict-list">
+            <div><dt><anvil-component type="HappenTown.Components.Stamp" name="stamp_a" prop:level="affects"></anvil-component></dt><dd>Inside your circle and on a topic you follow. A terrace two doors down, a demolition on your block.</dd></div>
+            <div><dt><anvil-component type="HappenTown.Components.Stamp" name="stamp_b" prop:level="look"></anvil-component></dt><dd>Close by on another topic, or your topic just outside your circle.</dd></div>
+            <div><dt><anvil-component type="HappenTown.Components.Stamp" name="stamp_c" prop:level="record"></anvil-component></dt><dd>Further out in your borough, or a city-wide rule on your topic, like a new short-term rental bylaw.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="lp-section">
+        <div class="ui-wrap">
+          <div class="lp-head"><h2>For the people the city's paperwork lands on</h2></div>
+          <div class="lp-feats">
+            <div class="lp-feature"><i class="ic ic-heart"></i><h3>Restaurants and cafés</h3><p>Terrace permits next door, liquor licences, street works that close your block on a Friday. Pairs with PlanPlate.</p></div>
+            <div class="lp-feature"><i class="ic ic-home"></i><h3>Landlords</h3><p>Rental housing rules, short-term rental bylaws, inspections and tax changes on your buildings. Pairs with Good Landlord.</p></div>
+            <div class="lp-feature"><i class="ic ic-columns"></i><h3>Hotels and guesthouses</h3><p>Heritage rules for your facade, short-term rental competition, roadworks on your guests' way in. Pairs with ArviStay.</p></div>
+            <div class="lp-feature"><i class="ic ic-user"></i><h3>Neighbours</h3><p>The six-storey building planned behind your yard, the trees coming down, the new bike lane. Before the vote, not after.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section">
+        <div class="ui-wrap">
+          <div class="lp-head"><h2>What is in the courtroom</h2></div>
+          <div class="lp-feats">
+            <div class="lp-feature"><i class="ic ic-book"></i><h3>The record</h3><p>Every finding and every paper, searchable by street, topic or word. Open to anyone, no account needed.</p></div>
+            <div class="lp-feature"><i class="ic ic-map"></i><h3>The city map</h3><p>Every finding as a pin, your watches as circles, coloured by verdict.</p></div>
+            <div class="lp-feature"><i class="ic ic-calendar"></i><h3>Hearings and deadlines</h3><p>When comments close and when the council votes, with one press to add it to your calendar.</p></div>
+            <div class="lp-feature"><i class="ic ic-edit"></i><h3>A letter to the clerk</h3><p>A drafted letter in English, French or Latvian, with the file number and deadline already in it.</p></div>
+            <div class="lp-feature"><i class="ic ic-bookmark"></i><h3>Your evidence binder</h3><p>Save findings and keep notes on them. Only you see them.</p></div>
+            <div class="lp-feature"><i class="ic ic-globe"></i><h3>Read in French and Latvian</h3><p>The original wording stays on the page next to the plain-English summary, so you can check every word.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section">
+        <div class="ui-wrap">
+          <div class="lp-head"><h2>Questions</h2></div>
+          <div class="lp-faq">
+            <details><summary>Is it free?</summary><p>Yes. Filing watches, reading the record, the map and the calendar are free.</p></details>
+            <details><summary>Which cities?</summary><p>Montréal (the city and its boroughs) and Riga. Each city's papers stay in their own language; summaries are in English.</p></details>
+            <details><summary>Where do the papers come from?</summary><p>From the cities' published minutes, agendas, permit registers and notices. A clerk enters each paper at the Clerk's desk and the reader extracts the findings. The papers you see today are fictional demo papers on real streets, marked Demo, so you can try everything.</p></details>
+            <details><summary>Can I trust the summary?</summary><p>Read it as a pointer, not as legal advice. Every finding shows the original sentence, highlighted, with its page number. Check the original before you act.</p></details>
+            <details><summary>Who sees my watches and notes?</summary><p>Only you. The record is public; your watches, saved findings and notes are not. The Privacy &amp; Terms page has the details.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section">
+        <div class="ui-wrap">
+          <div class="lp-band">
+            <div><h2>Court is in session.</h2><p>File a watch in under a minute and see what is already on the record near you.</p></div>
+            <a class="ui-btn lg" href="#auth/signup" anvil:name="band_link">File a watch</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

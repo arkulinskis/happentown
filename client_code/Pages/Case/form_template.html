@@ -1,0 +1,102 @@
+<anvil-form layout="HappenTown.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap cs">
+      <nav class="cs-crumb" aria-label="Breadcrumb">
+        <a href="#record">The record</a><span aria-hidden="true">/</span>
+        <anvil-component type="Label" name="crumb_ref" prop:role='["inline"]'></anvil-component>
+      </nav>
+      <header class="cs-head">
+        <div class="cs-head-main">
+          <div class="cs-meta">
+            <anvil-component type="Label" name="ref" prop:role='["fr-ref"]'></anvil-component>
+            <anvil-component type="Label" name="topic" prop:role='["tag"]'></anvil-component>
+            <anvil-component type="Label" name="status" prop:role='["tag", "tag-status"]'></anvil-component>
+            <anvil-component type="Label" name="demo" prop:text="Demo" prop:role='["tag", "tag-demo"]'></anvil-component>
+          </div>
+          <anvil-component type="Label" name="title" prop:role='["page-title", "cs-title"]'></anvil-component>
+          <anvil-component type="Label" name="where" prop:role='["cs-where"]'></anvil-component>
+        </div>
+        <anvil-component type="HappenTown.Components.Stamp" name="stamp" prop:level="affects"></anvil-component>
+      </header>
+
+      <div class="cs-grid" anvil:name="grid">
+        <div class="cs-main">
+          <section class="cs-block cs-summary" aria-labelledby="cs-sum-h">
+            <h2 id="cs-sum-h">In plain words</h2>
+            <anvil-component type="Label" name="summary" prop:role='["cs-lead"]'></anvil-component>
+            <div class="cs-dates" anvil:name="dates">
+              <anvil-component type="Label" name="deadline" prop:role='["tag", "tag-due"]'></anvil-component>
+              <anvil-component type="Label" name="hearing" prop:role='["tag", "tag-due"]'></anvil-component>
+            </div>
+          </section>
+
+          <section class="cs-block cs-record" aria-labelledby="cs-rec-h">
+            <div class="cs-sheet">
+              <div class="cs-sheet-head">
+                <h2 id="cs-rec-h">From the record</h2>
+                <anvil-component type="Label" name="page" prop:role='["cs-page"]'></anvil-component>
+              </div>
+              <anvil-component type="Label" name="paper_title" prop:role='["cs-paper"]'></anvil-component>
+              <p class="cs-quote" lang="fr" anvil:name="quote"><anvil-component type="Label" name="ex_before" prop:role='["inline"]'></anvil-component><mark class="cs-hit"><anvil-component type="Label" name="ex_hit" prop:role='["inline"]'></anvil-component></mark><anvil-component type="Label" name="ex_after" prop:role='["inline"]'></anvil-component></p>
+              <div class="cs-sheet-foot">
+                <a class="ui-btn sm" anvil:name="paper_link"><i class="ic ic-doc"></i>Open the whole paper</a>
+                <a class="ui-btn sm ghost" anvil:name="source_link" target="_blank" rel="noopener">Source<i class="ic ic-arrow"></i></a>
+              </div>
+            </div>
+          </section>
+
+          <section class="cs-block" anvil:name="facts_sec" aria-labelledby="cs-ex-h">
+            <h2 id="cs-ex-h">Exhibits</h2>
+            <anvil-component type="RepeatingPanel" name="facts_panel" prop:item_template="HappenTown.Items.FactRow" prop:role='["cs-facts"]'></anvil-component>
+          </section>
+
+          <section class="cs-block cs-act" aria-labelledby="cs-act-h">
+            <h2 id="cs-act-h">What you can do</h2>
+            <anvil-component type="Label" name="action" prop:role='["cs-lead"]'></anvil-component>
+            <anvil-component type="Label" name="contact" prop:role='["cs-contact"]'></anvil-component>
+            <div class="cs-buttons">
+              <anvil-component type="Button" name="letter_button" prop:text="Draft a letter" prop:role='["btn", "btn-primary", "ic-edit"]'></anvil-component>
+              <anvil-component type="Button" name="ics_button" prop:text="Add to calendar" prop:role='["btn", "ic-calendar"]'></anvil-component>
+              <anvil-component type="Button" name="save_button" prop:text="Save to binder" prop:role='["btn", "ic-bookmark"]'></anvil-component>
+              <anvil-component type="Button" name="copy_button" prop:text="Copy link" prop:role='["btn", "btn-ghost", "ic-link"]'></anvil-component>
+            </div>
+          </section>
+        </div>
+
+        <aside class="cs-side">
+          <section class="cs-block cs-why" anvil:name="why_sec" aria-labelledby="cs-why-h">
+            <h2 id="cs-why-h">Why it reaches you</h2>
+            <anvil-component type="Label" name="why_watch" prop:role='["fine-print"]'></anvil-component>
+            <anvil-component type="RepeatingPanel" name="reasons_panel" prop:item_template="HappenTown.Items.ReasonRow" prop:role='["cs-reasons"]'></anvil-component>
+          </section>
+          <section class="cs-block cs-why" anvil:name="guest_sec">
+            <h2>Does this reach you?</h2>
+            <anvil-component type="Label" name="guest_text" prop:text="File a watch on your address and HappenTown will tell you, for this case and every one after it." prop:role='["fine-print"]'></anvil-component>
+            <a class="ui-btn primary" anvil:name="guest_link" href="#auth/signup"><anvil-component type="Label" name="guest_link_text" prop:text="File a watch" prop:role='["inline"]'></anvil-component></a>
+          </section>
+          <section class="cs-block" anvil:name="note_sec" aria-labelledby="cs-note-h">
+            <h2 id="cs-note-h">Your note</h2>
+            <anvil-component type="TextArea" name="note_box" prop:placeholder="Only you see this. What you want to say, who you talked to..." prop:height="110"></anvil-component>
+            <div class="cs-note-foot">
+              <anvil-component type="Label" name="note_state" prop:role='["fine-print"]'></anvil-component>
+              <anvil-component type="Button" name="note_button" prop:text="Save note" prop:role='["btn", "btn-sm"]'></anvil-component>
+            </div>
+          </section>
+          <section class="cs-block cs-mapbox" anvil:name="map_sec">
+            <anvil-component type="HappenTown.Components.LeafMap" name="leaf" prop:height="240px"></anvil-component>
+          </section>
+          <section class="cs-block" anvil:name="near_sec" aria-labelledby="cs-near-h">
+            <h2 id="cs-near-h">Nearby on the record</h2>
+            <anvil-component type="RepeatingPanel" name="near_panel" prop:item_template="HappenTown.Items.FindingRow" prop:role='["finding-list", "compact"]'></anvil-component>
+          </section>
+        </aside>
+      </div>
+      <div class="ui-empty" anvil:name="missing">
+        <i class="ic ic-search"></i>
+        <h2>That case isn't in the record</h2>
+        <p>It may have been withdrawn. The record has everything still on file.</p>
+        <a class="ui-btn primary" href="#record">Open the record</a>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

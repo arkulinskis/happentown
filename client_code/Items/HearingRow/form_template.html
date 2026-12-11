@@ -1,0 +1,15 @@
+<div class="hr-host">
+  <div class="hr" anvil:name="row">
+    <div class="hr-date" aria-hidden="true">
+      <anvil-component type="Label" name="mon" prop:role='["hr-mon"]'></anvil-component>
+      <anvil-component type="Label" name="day" prop:role='["hr-day"]'></anvil-component>
+      <anvil-component type="Label" name="wd" prop:role='["hr-wd"]'></anvil-component>
+    </div>
+    <div class="hr-body">
+      <anvil-component type="Label" name="kind" prop:role='["hr-kind"]'></anvil-component>
+      <a class="hr-title" anvil:name="link"><anvil-component type="Label" name="title" prop:role='["hr-title-text"]' bind:text="self.item['title']"></anvil-component></a>
+      <anvil-component type="Label" name="meta" prop:role='["hr-meta"]'></anvil-component>
+    </div>
+    <anvil-component type="Button" name="ics_button" prop:text="Add to calendar" prop:role='["btn", "btn-sm", "ic-calendar", "hr-ics"]'></anvil-component>
+  </div>
+</div>

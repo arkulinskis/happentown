@@ -1,0 +1,29 @@
+<div class="ui lt">
+  <h2 class="dlg-h" anvil:name="heading">A letter to the clerk</h2>
+  <anvil-component type="Label" name="intro" prop:role='["muted", "lt-intro"]'></anvil-component>
+  <div class="lt-row">
+    <div class="ui-field"><span>Language</span>
+      <div class="ui-seg" role="group" aria-label="Language">
+        <anvil-component type="Button" name="l_en" prop:text="English" prop:role='["seg"]'></anvil-component>
+        <anvil-component type="Button" name="l_fr" prop:text="Français" prop:role='["seg"]'></anvil-component>
+        <anvil-component type="Button" name="l_lv" prop:text="Latviešu" prop:role='["seg"]'></anvil-component>
+      </div>
+    </div>
+    <div class="ui-field"><span>Your position</span>
+      <div class="ui-seg" role="group" aria-label="Your position">
+        <anvil-component type="Button" name="p_object" prop:text="Object" prop:role='["seg"]'></anvil-component>
+        <anvil-component type="Button" name="p_support" prop:text="Support" prop:role='["seg"]'></anvil-component>
+        <anvil-component type="Button" name="p_question" prop:text="Ask" prop:role='["seg"]'></anvil-component>
+      </div>
+    </div>
+  </div>
+  <label class="ui-field"><span>The letter <em>(edit it before you send it)</em></span>
+    <anvil-component type="TextArea" name="letter_box" prop:height="320" prop:role='["lt-text"]'></anvil-component>
+  </label>
+  <anvil-component type="Label" name="hint" prop:text="Fill in your reasons under the dashes. HappenTown doesn't send anything: copy the letter into an email or print it." prop:role='["fine-print"]'></anvil-component>
+  <div class="dlg-actions">
+    <anvil-component type="Button" name="close_button" prop:text="Close" prop:role='["btn", "btn-ghost"]'></anvil-component>
+    <anvil-component type="Button" name="download_button" prop:text="Download .txt" prop:role='["btn", "ic-download"]'></anvil-component>
+    <anvil-component type="Button" name="copy_button" prop:text="Copy the letter" prop:role='["btn", "btn-primary", "ic-copy"]'></anvil-component>
+  </div>
+</div>

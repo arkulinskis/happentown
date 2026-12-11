@@ -1,0 +1,14 @@
+<div class="fr-host">
+  <article class="fr">
+    <div class="fr-meta">
+      <anvil-component type="Label" name="ref" prop:role='["fr-ref"]'></anvil-component>
+      <anvil-component type="Label" name="topic" prop:role='["tag"]' bind:text="self.item['topic_label']"></anvil-component>
+      <anvil-component type="Label" name="status" prop:role='["tag", "tag-status"]' bind:text="self.item['status_label']"></anvil-component>
+      <anvil-component type="Label" name="demo" prop:text="Demo" prop:role='["tag", "tag-demo"]' bind:visible="self.item['demo']"></anvil-component>
+    </div>
+    <a class="fr-title" anvil:name="link"><anvil-component type="Label" name="title" prop:role='["fr-title-text"]' bind:text="self.item['title']"></anvil-component></a>
+    <anvil-component type="Label" name="where" prop:role='["nc-where"]'></anvil-component>
+    <anvil-component type="Label" name="summary" prop:role='["nc-summary"]' bind:text="self.item['summary']"></anvil-component>
+    <anvil-component type="Label" name="due" prop:role='["fr-due"]'></anvil-component>
+  </article>
+</div>

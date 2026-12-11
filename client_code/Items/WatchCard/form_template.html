@@ -1,0 +1,30 @@
+<div class="wc-host">
+  <article class="wc" anvil:name="card">
+    <div class="wc-head">
+      <span class="wc-ic" aria-hidden="true"><i class="ic ic-eye"></i></span>
+      <div class="wc-names">
+        <anvil-component type="Label" name="name" prop:role='["card-title"]' bind:text="self.item['name']"></anvil-component>
+        <anvil-component type="Label" name="who" prop:role='["fine-print"]'></anvil-component>
+      </div>
+      <anvil-component type="Label" name="paused" prop:text="Paused" prop:role='["tag", "tag-due"]'></anvil-component>
+    </div>
+    <dl class="wc-facts">
+      <div><dt>Address</dt><dd><anvil-component type="Label" name="address" prop:role='["wc-val"]'></anvil-component></dd></div>
+      <div><dt>Circle</dt><dd><anvil-component type="Label" name="radius" prop:role='["wc-val"]' bind:text="self.item['radius_text']"></anvil-component></dd></div>
+      <div><dt>Topics</dt><dd><anvil-component type="Label" name="topics" prop:role='["wc-val"]' bind:text="self.item['topic_labels']"></anvil-component></dd></div>
+    </dl>
+    <div class="wc-counts">
+      <anvil-component type="Label" name="c_affects" prop:role='["wc-count", "lv-affects"]'></anvil-component>
+      <anvil-component type="Label" name="c_look" prop:role='["wc-count", "lv-look"]'></anvil-component>
+      <anvil-component type="Label" name="c_record" prop:role='["wc-count", "lv-record"]'></anvil-component>
+    </div>
+    <p class="wc-partner" anvil:name="partner_box">Pairs with <a anvil:name="partner_link" target="_blank" rel="noopener"><anvil-component type="Label" name="partner" prop:role='["inline"]'></anvil-component></a> for the day-to-day running.</p>
+    <div class="wc-actions">
+      <anvil-component type="Button" name="edit_button" prop:text="Edit" prop:role='["btn", "btn-sm", "ic-edit"]'></anvil-component>
+      <anvil-component type="Button" name="pause_button" prop:text="Pause" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+      <a class="ui-btn sm ghost" anvil:name="map_link"><i class="ic ic-map"></i>Map</a>
+      <span class="ui-spacer"></span>
+      <anvil-component type="Button" name="delete_button" prop:text="Delete" prop:role='["btn", "btn-sm", "btn-danger", "ic-trash"]'></anvil-component>
+    </div>
+  </article>
+</div>

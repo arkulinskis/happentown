@@ -1,0 +1,42 @@
+<anvil-form layout="HappenTown.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pp">
+      <nav class="cs-crumb" aria-label="Breadcrumb">
+        <a href="#record/all/papers">Papers</a><span aria-hidden="true">/</span>
+        <anvil-component type="Label" name="crumb" prop:role='["inline"]'></anvil-component>
+      </nav>
+      <header class="pp-head">
+        <div class="pp-seal" aria-hidden="true"><i class="ic ic-columns"></i></div>
+        <div>
+          <anvil-component type="Label" name="body" prop:role='["pp-body"]'></anvil-component>
+          <anvil-component type="Label" name="title" prop:role='["page-title", "pp-title"]'></anvil-component>
+          <anvil-component type="Label" name="title_en" prop:role='["pr-en"]'></anvil-component>
+          <div class="cs-meta">
+            <anvil-component type="Label" name="facts" prop:role='["fine-print"]'></anvil-component>
+            <anvil-component type="Label" name="demo" prop:text="Demo" prop:role='["tag", "tag-demo"]'></anvil-component>
+          </div>
+        </div>
+        <a class="ui-btn sm" anvil:name="source_link" target="_blank" rel="noopener">Source<i class="ic ic-arrow"></i></a>
+      </header>
+      <div class="pp-grid" anvil:name="grid">
+        <section class="cs-block" aria-labelledby="pp-f-h">
+          <h2 id="pp-f-h">What the reader found</h2>
+          <anvil-component type="Label" name="found" prop:role='["fine-print"]'></anvil-component>
+          <anvil-component type="RepeatingPanel" name="findings_panel" prop:item_template="HappenTown.Items.FindingRow" prop:role='["finding-list"]'></anvil-component>
+        </section>
+        <section class="cs-block" aria-labelledby="pp-t-h">
+          <div class="cs-sheet pp-sheet">
+            <div class="cs-sheet-head"><h2 id="pp-t-h">The text</h2><anvil-component type="Label" name="chars" prop:role='["cs-page"]'></anvil-component></div>
+            <anvil-component type="Label" name="text" prop:role='["pp-text"]'></anvil-component>
+          </div>
+        </section>
+      </div>
+      <div class="ui-empty" anvil:name="missing">
+        <i class="ic ic-doc"></i>
+        <h2>That paper isn't in the record</h2>
+        <p>It may have been withdrawn by the clerk.</p>
+        <a class="ui-btn primary" href="#record/all/papers">All papers</a>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

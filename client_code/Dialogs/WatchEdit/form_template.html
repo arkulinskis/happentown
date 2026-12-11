@@ -1,0 +1,38 @@
+<div class="ui we">
+  <h2 class="dlg-h"><anvil-component type="Label" name="heading" prop:text="File a watch" prop:role='["inline"]'></anvil-component></h2>
+  <p class="muted we-intro">A notice of interest: the reader will tell you about every filing that reaches this place.</p>
+  <div class="ui-stack">
+    <div class="ui-field"><span>City</span>
+      <div class="ui-seg we-city" role="group" aria-label="City">
+        <anvil-component type="Button" name="c_mtl" prop:text="Montréal" prop:role='["seg"]'></anvil-component>
+        <anvil-component type="Button" name="c_rix" prop:text="Riga" prop:role='["seg"]'></anvil-component>
+      </div>
+    </div>
+    <label class="ui-field"><span>Name <em>(for you)</em></span>
+      <anvil-component type="TextBox" name="name_box" prop:placeholder="Bistro on Saint-Denis"></anvil-component>
+    </label>
+    <div class="ui-field"><span>Address</span>
+      <div class="we-find">
+        <anvil-component type="TextBox" name="address_box" prop:placeholder="4520 Rue Saint-Denis"></anvil-component>
+        <anvil-component type="Button" name="find_button" prop:text="Find" prop:role='["btn", "ic-search"]'></anvil-component>
+      </div>
+      <anvil-component type="Label" name="found" prop:role='["we-found"]'></anvil-component>
+    </div>
+    <div class="we-two">
+      <label class="ui-field"><span>Circle around it</span>
+        <anvil-component type="DropDown" name="radius_box"></anvil-component>
+      </label>
+      <label class="ui-field"><span>Who you are</span>
+        <anvil-component type="DropDown" name="role_box"></anvil-component>
+      </label>
+    </div>
+    <div class="ui-field"><span>Topics you follow</span>
+      <anvil-component type="RepeatingPanel" name="topics_panel" prop:item_template="HappenTown.Items.TopicChip" prop:role='["topic-chips"]'></anvil-component>
+    </div>
+    <anvil-component type="Label" name="message" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+    <div class="ui-row end">
+      <anvil-component type="Button" name="cancel_button" prop:text="Cancel" prop:role='["btn", "btn-ghost"]'></anvil-component>
+      <anvil-component type="Button" name="save_button" prop:text="File the watch" prop:role='["btn", "btn-primary", "ic-gavel"]'></anvil-component>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+---
+custom_component: true
+properties:
+  - name: level
+    type: string
+    default_value: affects
+    description: "affects, look or record: the stamp's ink"
+    default_binding_prop: true
+  - name: text
+    type: string
+    default_value: ""
+    description: The words on the stamp (defaults to the level's name)
+toolbox_item:
+  title: Verdict stamp
+  group: HappenTown
+help_text: |
+  The rubber stamp on a notice. Red ink for Affects you, amber for Worth a look, green for For the record.
+---
+<div class="ht-stamp-host"><span class="ht-stamp" anvil:name="box"><anvil-component type="Label" name="words" prop:role='["stamp-words"]'></anvil-component></span></div>

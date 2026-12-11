@@ -1,0 +1,19 @@
+---
+custom_component: true
+properties:
+  - name: height
+    type: string
+    default_value: "520px"
+    description: CSS height of the map
+events:
+  - name: open_case
+    parameters:
+      - name: finding_id
+toolbox_item:
+  title: City map
+  group: HappenTown
+help_text: |
+  The Leaflet city map (theme/assets/ht-map.js). Call show(data) with {center, pins, watches, focus}; raises open_case
+  when someone presses "Open the case" in a pin's popup.
+---
+<div class="ht-map-host"><div class="ht-map" anvil:name="canvas" role="region" aria-label="Map of findings" tabindex="0"></div></div>

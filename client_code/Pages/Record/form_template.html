@@ -1,0 +1,38 @@
+<anvil-form layout="HappenTown.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap">
+      <div class="ui-page-head ht-head">
+        <div>
+          <anvil-component type="Label" name="title" prop:text="The record" prop:role='["page-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub" prop:text="Every finding the reader entered and every paper it read. Open to everyone." prop:role='["page-sub"]'></anvil-component>
+        </div>
+        <a class="ui-btn" href="#calendar"><i class="ic ic-calendar"></i>Hearings</a>
+      </div>
+      <div class="rc-bar">
+        <div class="ui-seg" role="group" aria-label="City">
+          <anvil-component type="Button" name="c_all" prop:text="Both cities" prop:role='["seg"]'></anvil-component>
+          <anvil-component type="Button" name="c_mtl" prop:text="Montréal" prop:role='["seg"]'></anvil-component>
+          <anvil-component type="Button" name="c_rix" prop:text="Riga" prop:role='["seg"]'></anvil-component>
+        </div>
+        <div class="rc-search">
+          <anvil-component type="TextBox" name="query_box" prop:placeholder="Street, file number or words" prop:type="search"></anvil-component>
+          <anvil-component type="Button" name="search_button" prop:text="Search" prop:role='["btn", "btn-primary", "ic-search"]'></anvil-component>
+        </div>
+        <anvil-component type="DropDown" name="topic_box"></anvil-component>
+      </div>
+      <div class="ui-tabs rc-tabs">
+        <anvil-component type="Button" name="t_findings" prop:text="Findings" prop:role='["tab"]'></anvil-component>
+        <anvil-component type="Button" name="t_papers" prop:text="Papers" prop:role='["tab"]'></anvil-component>
+      </div>
+      <anvil-component type="Label" name="count" prop:role='["fine-print", "rc-count"]'></anvil-component>
+      <anvil-component type="RepeatingPanel" name="findings_panel" prop:item_template="HappenTown.Items.FindingRow" prop:role='["finding-list"]'></anvil-component>
+      <anvil-component type="RepeatingPanel" name="papers_panel" prop:item_template="HappenTown.Items.PaperRow" prop:role='["paper-list"]'></anvil-component>
+      <div class="ui-empty" anvil:name="empty">
+        <i class="ic ic-search"></i>
+        <h2>Nothing on the record matches</h2>
+        <p>Try fewer words, the street name alone, or both cities.</p>
+      </div>
+      <div class="rc-more"><anvil-component type="Button" name="more_button" prop:text="Show more" prop:role='["btn"]'></anvil-component></div>
+    </div>
+  </anvil-block>
+</anvil-form>

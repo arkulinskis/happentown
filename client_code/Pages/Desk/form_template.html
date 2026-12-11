@@ -1,0 +1,52 @@
+<anvil-form layout="HappenTown.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ck">
+      <div class="ui-page-head ht-head">
+        <div>
+          <anvil-component type="Label" name="title" prop:text="The clerk's desk" prop:role='["page-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub" prop:text="Enter a council paper into the record. The reader drafts the findings; you keep, fix or drop each one before it goes in." prop:role='["page-sub"]'></anvil-component>
+        </div>
+        <anvil-component type="Label" name="reader" prop:role='["tag", "ck-reader"]'></anvil-component>
+      </div>
+
+      <section class="ui-card ck-card" aria-labelledby="ck-1">
+        <h2 id="ck-1"><span class="ck-n" aria-hidden="true">1</span>The paper</h2>
+        <div class="ck-form">
+          <div class="ui-field"><span>City</span>
+            <div class="ui-seg" role="group" aria-label="City">
+              <anvil-component type="Button" name="c_mtl" prop:text="Montréal" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="c_rix" prop:text="Riga" prop:role='["seg"]'></anvil-component>
+            </div>
+          </div>
+          <label class="ui-field"><span>Kind</span><anvil-component type="DropDown" name="kind_box"></anvil-component></label>
+          <label class="ui-field ck-wide"><span>Published by</span><anvil-component type="TextBox" name="body_box" prop:placeholder="Conseil d'arrondissement du Plateau-Mont-Royal"></anvil-component></label>
+          <label class="ui-field ck-wide"><span>Title, as printed</span><anvil-component type="TextBox" name="title_box" prop:placeholder="Procès-verbal de la séance ordinaire du 1er décembre"></anvil-component></label>
+          <label class="ui-field ck-wide"><span>Title in English <em>(optional)</em></span><anvil-component type="TextBox" name="title_en_box" prop:placeholder="Minutes of the regular sitting of 1 December"></anvil-component></label>
+          <label class="ui-field"><span>Published on</span><anvil-component type="DatePicker" name="date_box" prop:format="%d %b %Y"></anvil-component></label>
+          <label class="ui-field"><span>Pages</span><anvil-component type="TextBox" name="pages_box" prop:type="number" prop:placeholder="120"></anvil-component></label>
+          <label class="ui-field ck-wide"><span>Source link <em>(optional)</em></span><anvil-component type="TextBox" name="source_box" prop:type="url" prop:placeholder="https://"></anvil-component></label>
+          <label class="ui-field ck-full"><span>The text <em>(paste the agenda items)</em></span><anvil-component type="TextArea" name="text_box" prop:height="260" prop:role='["ck-text"]' prop:placeholder="20.02 Demande d'occupation du domaine public..."></anvil-component></label>
+        </div>
+        <anvil-component type="Label" name="message" prop:role='["msg-error"]'></anvil-component>
+        <div class="ck-actions">
+          <anvil-component type="Button" name="sample_button" prop:text="Paste a sample paper" prop:role='["btn", "btn-ghost", "ic-doc"]'></anvil-component>
+          <anvil-component type="Button" name="read_button" prop:text="Read the paper" prop:role='["btn", "btn-primary", "ic-eye"]'></anvil-component>
+        </div>
+      </section>
+
+      <section class="ui-card ck-card" anvil:name="drafts_sec" aria-labelledby="ck-2">
+        <h2 id="ck-2"><span class="ck-n" aria-hidden="true">2</span>The reader's drafts</h2>
+        <anvil-component type="Label" name="drafts_note" prop:role='["fine-print"]'></anvil-component>
+        <anvil-component type="RepeatingPanel" name="drafts_panel" prop:item_template="HappenTown.Items.DraftRow" prop:role='["draft-list"]'></anvil-component>
+        <div class="ck-actions">
+          <anvil-component type="Button" name="publish_button" prop:text="Enter into the record" prop:role='["btn", "btn-primary", "ic-gavel"]'></anvil-component>
+        </div>
+      </section>
+
+      <section class="ck-list" aria-labelledby="ck-3">
+        <h2 id="ck-3">Papers on the record</h2>
+        <anvil-component type="RepeatingPanel" name="papers_panel" prop:item_template="HappenTown.Items.DeskPaperRow" prop:role='["paper-list"]'></anvil-component>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

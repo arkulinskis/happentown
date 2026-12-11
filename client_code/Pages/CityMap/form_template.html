@@ -1,0 +1,26 @@
+<anvil-form layout="HappenTown.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap">
+      <div class="ui-page-head ht-head">
+        <div>
+          <anvil-component type="Label" name="title" prop:text="The city map" prop:role='["page-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub" prop:role='["page-sub"]'></anvil-component>
+        </div>
+        <div class="ui-seg" role="group" aria-label="City">
+          <anvil-component type="Button" name="c_mtl" prop:text="Montréal" prop:role='["seg"]'></anvil-component>
+          <anvil-component type="Button" name="c_rix" prop:text="Riga" prop:role='["seg"]'></anvil-component>
+        </div>
+      </div>
+      <div class="mp-legend" aria-label="What the colours mean">
+        <span class="mp-key lv-affects">Affects you</span>
+        <span class="mp-key lv-look">Worth a look</span>
+        <span class="mp-key lv-record">For the record</span>
+        <span class="mp-key lv-none">Elsewhere in the record</span>
+        <span class="mp-key lv-watch">Your watch</span>
+      </div>
+      <anvil-component type="HappenTown.Components.LeafMap" name="leaf" prop:height="min(68vh, 640px)"></anvil-component>
+      <p class="mp-note small muted" anvil:name="guest_note">Sign in and file a watch to see your circles and which pins reach you. <a href="#auth/signup">File a watch</a></p>
+      <p class="mp-note small muted">Map data &copy; OpenStreetMap contributors. Pins sit on the street a finding names; check the original paper for the exact lot.</p>
+    </div>
+  </anvil-block>
+</anvil-form>

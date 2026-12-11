@@ -1,0 +1,14 @@
+<div class="dr-host">
+  <div class="dr" anvil:name="box">
+    <div class="dr-top">
+      <anvil-component type="CheckBox" name="keep" prop:text="Keep" bind:checked="self.item['keep']" writeback:checked="self.item['keep']"></anvil-component>
+      <anvil-component type="Label" name="topic" prop:role='["tag"]' bind:text="self.item['topic_label']"></anvil-component>
+      <anvil-component type="Label" name="where" prop:role='["fine-print"]'></anvil-component>
+      <anvil-component type="Label" name="by" prop:role='["tag", "tag-demo"]' bind:text="self.item['by']"></anvil-component>
+    </div>
+    <label class="ui-field"><span>Title</span><anvil-component type="TextBox" name="title_box" bind:text="self.item['title']" writeback:text="self.item['title']"></anvil-component></label>
+    <label class="ui-field"><span>Summary</span><anvil-component type="TextArea" name="summary_box" prop:height="80" bind:text="self.item['summary']" writeback:text="self.item['summary']"></anvil-component></label>
+    <p class="dr-quote"><anvil-component type="Label" name="hit" prop:role='["inline"]' bind:text="self.item['hit']"></anvil-component></p>
+    <anvil-component type="Label" name="dates" prop:role='["fine-print"]'></anvil-component>
+  </div>
+</div>

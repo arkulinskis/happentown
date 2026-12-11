@@ -1,0 +1,11 @@
+<div class="pr-host">
+  <article class="pr">
+    <span class="pr-ic" aria-hidden="true"><i class="ic ic-doc"></i></span>
+    <div class="pr-body">
+      <a class="pr-title" anvil:name="link"><anvil-component type="Label" name="title" prop:role='["pr-title-text"]' bind:text="self.item['title']"></anvil-component></a>
+      <anvil-component type="Label" name="meta" prop:role='["fine-print"]'></anvil-component>
+    </div>
+    <anvil-component type="Label" name="demo" prop:text="Demo" prop:role='["tag", "tag-demo"]' bind:visible="self.item['demo']"></anvil-component>
+    <anvil-component type="Button" name="remove_button" prop:text="Remove" prop:role='["btn", "btn-sm", "btn-danger", "ic-trash"]'></anvil-component>
+  </article>
+</div>

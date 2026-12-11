@@ -1,0 +1,55 @@
+<anvil-form layout="HappenTown.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap dk">
+      <div class="ui-page-head ht-head">
+        <div>
+          <anvil-component type="Label" name="title" prop:text="Your docket" prop:role='["page-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub" prop:role='["page-sub"]'></anvil-component>
+        </div>
+        <div class="ui-row">
+          <anvil-component type="Button" name="read_all_button" prop:text="Mark all read" prop:role='["btn", "btn-ghost", "ic-check"]'></anvil-component>
+          <a class="ui-btn" href="#watches"><i class="ic ic-eye"></i>Your watches</a>
+        </div>
+      </div>
+      <div class="dk-grid">
+        <div class="dk-main">
+          <div class="ui-seg dk-filters" role="group" aria-label="Show">
+            <anvil-component type="Button" name="f_all" prop:text="All" prop:role='["seg"]'></anvil-component>
+            <anvil-component type="Button" name="f_affects" prop:text="Affects you" prop:role='["seg"]'></anvil-component>
+            <anvil-component type="Button" name="f_look" prop:text="Worth a look" prop:role='["seg"]'></anvil-component>
+            <anvil-component type="Button" name="f_record" prop:text="For the record" prop:role='["seg"]'></anvil-component>
+            <anvil-component type="Button" name="f_unread" prop:text="Unread" prop:role='["seg"]'></anvil-component>
+            <anvil-component type="Button" name="f_saved" prop:text="Saved" prop:role='["seg"]'></anvil-component>
+          </div>
+          <anvil-component type="RepeatingPanel" name="notices_panel" prop:item_template="HappenTown.Items.NoticeCard" prop:role='["notice-list"]'></anvil-component>
+          <div class="ui-empty dk-empty" anvil:name="no_watches">
+            <i class="ic ic-eye"></i>
+            <h2>Nothing is on your docket yet</h2>
+            <p>File a watch on an address you care about, or start from one of these examples. Your docket fills in at once with what is already on the record.</p>
+            <anvil-component type="RepeatingPanel" name="samples_panel" prop:item_template="HappenTown.Items.SampleButton" prop:role='["sample-list"]'></anvil-component>
+            <anvil-component type="Button" name="new_watch_button" prop:text="File a watch" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component>
+          </div>
+          <div class="ui-empty" anvil:name="no_match">
+            <i class="ic ic-inbox"></i>
+            <h2>Nothing under this filter</h2>
+            <anvil-component type="Label" name="no_match_text" prop:role='["fine-print"]'></anvil-component>
+          </div>
+        </div>
+        <aside class="dk-side">
+          <section class="ui-card dk-box">
+            <h2 class="dk-h"><i class="ic ic-calendar"></i>Coming up</h2>
+            <anvil-component type="RepeatingPanel" name="soon_panel" prop:item_template="HappenTown.Items.HearingRow" prop:role='["hearing-list", "compact"]'></anvil-component>
+            <anvil-component type="Label" name="no_soon" prop:text="No hearings or deadlines in the next 60 days on your docket." prop:role='["fine-print"]'></anvil-component>
+            <a class="dk-more" href="#calendar">The full court calendar <i class="ic ic-arrow"></i></a>
+          </section>
+          <section class="ui-card dk-box dk-week">
+            <h2 class="dk-h"><i class="ic ic-doc"></i>This week in the record</h2>
+            <anvil-component type="Label" name="week_label" prop:role='["dk-week-text"]'></anvil-component>
+            <a class="dk-more" href="#record">Browse the record <i class="ic ic-arrow"></i></a>
+            <a class="dk-more" href="#map">See it on the map <i class="ic ic-arrow"></i></a>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

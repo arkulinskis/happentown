@@ -1,0 +1,30 @@
+<anvil-form layout="HappenTown.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap">
+      <div class="ui-page-head ht-head">
+        <div>
+          <anvil-component type="Label" name="title" prop:text="Hearings and deadlines" prop:role='["page-title"]'></anvil-component>
+          <anvil-component type="Label" name="sub" prop:text="The court calendar: when comments close and when the council hears each file, soonest first." prop:role='["page-sub"]'></anvil-component>
+        </div>
+      </div>
+      <div class="rc-bar">
+        <div class="ui-seg" role="group" aria-label="City">
+          <anvil-component type="Button" name="c_all" prop:text="Both cities" prop:role='["seg"]'></anvil-component>
+          <anvil-component type="Button" name="c_mtl" prop:text="Montréal" prop:role='["seg"]'></anvil-component>
+          <anvil-component type="Button" name="c_rix" prop:text="Riga" prop:role='["seg"]'></anvil-component>
+        </div>
+        <div class="ui-seg" role="group" aria-label="Whose dates" anvil:name="whose">
+          <anvil-component type="Button" name="w_all" prop:text="Everything" prop:role='["seg"]'></anvil-component>
+          <anvil-component type="Button" name="w_mine" prop:text="My watches" prop:role='["seg"]'></anvil-component>
+        </div>
+      </div>
+      <anvil-component type="Label" name="count" prop:role='["fine-print", "rc-count"]'></anvil-component>
+      <anvil-component type="RepeatingPanel" name="events_panel" prop:item_template="HappenTown.Items.HearingRow" prop:role='["hearing-list"]'></anvil-component>
+      <div class="ui-empty" anvil:name="empty">
+        <i class="ic ic-calendar"></i>
+        <h2>No hearings in the next four months</h2>
+        <anvil-component type="Label" name="empty_text" prop:text="Nothing is scheduled for this choice yet. New papers add dates as the clerk enters them."></anvil-component>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>
