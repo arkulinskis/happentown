@@ -783,14 +783,36 @@ db_schema:
     server: full
     title: Watches (notices of interest)
 metadata:
-  description: HappenTown reads every page Montreal and Riga publish (council minutes, permits, zoning) and tells you when
-    one reaches your street, restaurant, building or hotel.
-  logo_img: asset:icon-512.png
-  title: HappenTown
+  description: "HappenTown reads Montréal and Riga council minutes, permits and zoning changes and tells you when one reaches your street, restaurant or hotel."
+  logo_img: "asset:icon-512.png"
+  title: "HappenTown: Montréal and Riga council papers, read for you"
 name: HappenTown
 native_deps:
   head_html: |
     <script src="_/theme/legal-kit.js?v=846f893c91"></script>
+    <!-- seo:start (APP_MAKER/seo: edit seo/apps/happentown.json and run seo.py, not here) -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="keywords" content="Montreal council minutes, Montreal terrace permit, Plateau-Mont-Royal permits, Montreal zoning changes, Riga city council decisions, Rīgas domes lēmumi, procès-verbal conseil d&#x27;arrondissement, public hearing Montreal, short-term rental bylaw Montreal, city permit alerts, zoning change alerts, municipal meeting summaries">
+    <meta name="author" content="Arkvital">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HappenTown">
+    <meta property="og:title" content="HappenTown: Montréal and Riga council papers, read for you">
+    <meta property="og:description" content="HappenTown reads Montréal and Riga council minutes, permits and zoning changes and tells you when one reaches your street, restaurant or hotel.">
+    <meta property="og:locale" content="en_CA">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="HappenTown: Montréal and Riga council papers, read for you">
+    <meta name="twitter:description" content="HappenTown reads Montréal and Riga council minutes, permits and zoning changes and tells you when one reaches your street, restaurant or hotel.">
+    <noscript><div class="seo-noscript">
+    <h1>HappenTown: Montréal and Riga council papers, read for you</h1>
+    <p>HappenTown reads Montréal and Riga council minutes, permits and zoning changes and tells you when one reaches your street, restaurant or hotel.</p>
+    <p>HappenTown reads the papers the cities of Montréal and Riga publish (council and borough minutes, agendas, permit registers, bylaws and public notices) and files every agenda item as a finding: what was asked or decided, where, under which topic, with the original sentence highlighted on its page and the comment deadline or hearing date. Findings are in plain English; the original French or Latvian stays next to them.</p>
+    <p>You file a watch: an address, a circle around it, who you are (restaurant, landlord, hotel or resident) and the topics you follow, such as terraces, liquor licences, roadworks, building permits, short-term rentals, heritage rules or trees. Each finding that reaches the watch lands on your docket stamped Affects you, Worth a look or For the record. The record, the city map and the hearings calendar are open to everyone. A letter to the clerk can be drafted in English, French or Latvian. The papers shown at launch are fictional examples on real streets, marked Demo.</p>
+    <p>Who it's for: Restaurant and café owners, landlords, hotel and guesthouse owners, and neighbours in Montréal and Riga who want to know what the city is deciding near them</p>
+    <h2>What it does</h2><ul><li>Watches on any address in Montréal or Riga, with a circle from 150 m to 2 km and 12 topics</li><li>A docket of findings stamped Affects you, Worth a look or For the record</li><li>The original sentence highlighted on its page, next to a plain-English summary</li><li>A public, searchable record of papers and findings</li><li>A city map of every finding and a hearings and deadlines calendar with .ics files</li><li>Letters to the clerk drafted in English, French or Latvian</li></ul>
+    <h2>Questions</h2><h3>Is HappenTown free?</h3><p>Yes. Watches, the docket, the record, the map and the calendar are free.</p><h3>Which cities does it cover?</h3><p>Montréal (the city and its boroughs) and Riga.</p><h3>Where do the papers come from?</h3><p>From the minutes, agendas, permit registers, bylaws and public notices the cities publish. The papers shown at launch are fictional examples on real streets, marked Demo.</p><h3>Is the summary legal advice?</h3><p>No. Every finding shows the original sentence and its page number so you can check it. Always read the original and the official deadline before you act.</p>
+    <p><a href="/about">About HappenTown</a> &middot; <a href="/llms.txt">HappenTown for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. HappenTown needs JavaScript in your browser.</p>
+    </div></noscript>
+    <!-- seo:end -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#3b2618">
     <meta name="apple-mobile-web-app-capable" content="yes">
