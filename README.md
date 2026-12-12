@@ -8,7 +8,7 @@ Built on [Anvil](https://anvil.works) as native Anvil Forms (Python + HTML templ
 RepeatingPanels). The look is a courtroom: walnut bench, brass rail, ivory court paper, rubber verdict stamps.
 
 - **App repo:** github.com/arkulinskis/happentown (branch `master`). Anvil pulls `master`.
-- **Live:** not published yet (expected https://happentown.anvil.app).
+- **Live:** https://happentown.anvil.app (Anvil app BNCJ4MCUWBCY7CL4).
 - **Feedback:** Prepsto link `69wbt9u` ("Submit feedback" in the footer and the account menu).
 
 ## What it does
