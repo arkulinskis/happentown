@@ -791,6 +791,7 @@ native_deps:
   head_html: |
     <script src="_/theme/legal-kit.js?v=846f893c91"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/happentown.json and run seo.py, not here) -->
+    <link rel="canonical" href="https://happentown.anvil.app/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="keywords" content="Montreal council minutes, Montreal terrace permit, Plateau-Mont-Royal permits, Montreal zoning changes, Riga city council decisions, Rīgas domes lēmumi, procès-verbal conseil d&#x27;arrondissement, public hearing Montreal, short-term rental bylaw Montreal, city permit alerts, zoning change alerts, municipal meeting summaries">
     <meta name="author" content="Arkvital">
@@ -799,9 +800,16 @@ native_deps:
     <meta property="og:title" content="HappenTown: Montréal and Riga council papers, read for you">
     <meta property="og:description" content="HappenTown reads Montréal and Riga council minutes, permits and zoning changes and tells you when one reaches your street, restaurant or hotel.">
     <meta property="og:locale" content="en_CA">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:url" content="https://happentown.anvil.app/">
+    <meta property="og:image" content="https://happentown.anvil.app/_/theme/og-image.png">
+    <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HappenTown: Every page of the city, read for you">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="HappenTown: Montréal and Riga council papers, read for you">
     <meta name="twitter:description" content="HappenTown reads Montréal and Riga council minutes, permits and zoning changes and tells you when one reaches your street, restaurant or hotel.">
+    <meta name="twitter:image" content="https://happentown.anvil.app/_/theme/og-image.png">
+    <link rel="alternate" type="text/plain" title="HappenTown for AI assistants" href="https://happentown.anvil.app/llms.txt">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://happentown.anvil.app/#app", "name": "HappenTown", "url": "https://happentown.anvil.app/", "description": "HappenTown reads Montréal and Riga council minutes, permits and zoning changes and tells you when one reaches your street, restaurant or hotel.", "image": "https://happentown.anvil.app/_/theme/og-image.png", "serviceType": "Every page of the city, read for you", "provider": {"@id": "https://arkvital.com/#org"}, "areaServed": "Worldwide", "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://happentown.anvil.app/", "name": "Web browser", "availableLanguage": "en"}, "audience": {"@type": "Audience", "audienceType": "Restaurant and café owners, landlords, hotel and guesthouse owners, and neighbours in Montréal and Riga who want to know what the city is deciding near them"}}, {"@type": "WebSite", "@id": "https://happentown.anvil.app/#site", "url": "https://happentown.anvil.app/", "name": "HappenTown", "publisher": {"@id": "https://arkvital.com/#org"}}, {"@type": "Organization", "@id": "https://arkvital.com/#org", "name": "Arkvital", "url": "https://arkvital.com", "email": "arkvital@outlook.com", "address": {"@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA"}}]}</script>
     <noscript><div class="seo-noscript">
     <h1>HappenTown: Montréal and Riga council papers, read for you</h1>
     <p>HappenTown reads Montréal and Riga council minutes, permits and zoning changes and tells you when one reaches your street, restaurant or hotel.</p>
@@ -810,7 +818,7 @@ native_deps:
     <p>Who it's for: Restaurant and café owners, landlords, hotel and guesthouse owners, and neighbours in Montréal and Riga who want to know what the city is deciding near them</p>
     <h2>What it does</h2><ul><li>Watches on any address in Montréal or Riga, with a circle from 150 m to 2 km and 12 topics</li><li>A docket of findings stamped Affects you, Worth a look or For the record</li><li>The original sentence highlighted on its page, next to a plain-English summary</li><li>A public, searchable record of papers and findings</li><li>A city map of every finding and a hearings and deadlines calendar with .ics files</li><li>Letters to the clerk drafted in English, French or Latvian</li></ul>
     <h2>Questions</h2><h3>Is HappenTown free?</h3><p>Yes. Watches, the docket, the record, the map and the calendar are free.</p><h3>Which cities does it cover?</h3><p>Montréal (the city and its boroughs) and Riga.</p><h3>Where do the papers come from?</h3><p>From the minutes, agendas, permit registers, bylaws and public notices the cities publish. The papers shown at launch are fictional examples on real streets, marked Demo.</p><h3>Is the summary legal advice?</h3><p>No. Every finding shows the original sentence and its page number so you can check it. Always read the original and the official deadline before you act.</p>
-    <p><a href="/about">About HappenTown</a> &middot; <a href="/llms.txt">HappenTown for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. HappenTown needs JavaScript in your browser.</p>
+    <p><a href="https://happentown.anvil.app/about">About HappenTown</a> &middot; <a href="https://happentown.anvil.app/llms.txt">HappenTown for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. HappenTown needs JavaScript in your browser.</p>
     </div></noscript>
     <!-- seo:end -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
