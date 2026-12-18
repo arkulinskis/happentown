@@ -65,7 +65,7 @@ SEO = {
    "No. Every finding shows the original sentence and its page number so you can check it. Always read the original and the official deadline before you act."
   ]
  ],
- "site": "https://happentown.anvil.app",
+ "site": "https://happentown.arkvital.com",
  "updated": "2026-12-11",
  "icon": "icon-512.png",
  "colors": {
