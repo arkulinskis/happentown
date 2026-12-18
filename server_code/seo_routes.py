@@ -66,7 +66,7 @@ SEO = {
   ]
  ],
  "site": "https://happentown.arkvital.com",
- "updated": "2026-12-11",
+ "updated": "2026-12-18",
  "icon": "icon-512.png",
  "colors": {
   "bg": "#3b2618",
