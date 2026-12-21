@@ -76,6 +76,11 @@ def in_city(city, lat, lng):
     return box[0] <= lat <= box[1] and box[2] <= lng <= box[3]
 
 
+def base_borough(name):
+    """'Le Plateau-Mont-Royal (Mile End)' -> 'Le Plateau-Mont-Royal'."""
+    return (name or "").split(" (")[0].strip()
+
+
 def judge(watch, finding):
     """(level, reasons, distance) for one finding against one watch, or (None, [], d) when it doesn't reach it.
     watch / finding: dicts or rows with lat, lng, city, borough, topic(s), radius."""
@@ -86,7 +91,7 @@ def judge(watch, finding):
     follows = topic in topics
     radius = float(watch["radius"] or 300)
     d = distance_m(watch["lat"], watch["lng"], finding["lat"], finding["lng"])
-    same_borough = bool(watch["borough"]) and watch["borough"] == finding["borough"]
+    same_borough = bool(watch["borough"]) and base_borough(watch["borough"]) == base_borough(finding["borough"])
     tl = TOPIC_LABEL.get(topic, topic)
     name = watch["name"] or "your watch"
     reasons = []

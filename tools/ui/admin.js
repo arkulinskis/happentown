@@ -65,6 +65,24 @@
     $$('.anvil-modal-content button').find((b) => /^Remove$/.test(b.textContent.trim())).click();
     await until(() => $$('.ck-list .pr').length === nBefore, 'paper removed', 30000);
     ok(true, 'desk: Remove takes it off again');
+    // the morning run: make a key, then use the real upload door with it
+    const card = $('#ck-pc').closest('.ck-card');
+    const button = (re, where) => Array.from((where || document).querySelectorAll('button')).find((b) => re.test(b.textContent.trim()));
+    const renew = /new key/.test(button(/^(Create a key|Make a new key)$/, card).textContent);
+    button(/^(Create a key|Make a new key)$/, card).click();
+    if (renew) { await sleep(500); button(/^Make a new key$/, $('.anvil-modal-content')).click(); }
+    await until(() => /^ht_.{30,}/.test(card.querySelector('input').value), 'the key is shown');
+    const key = card.querySelector('input').value;
+    const door = (path, k, body) => fetch('/_/api/intake/' + path, { method: body ? 'POST' : 'GET', body: body && JSON.stringify(body),
+      headers: Object.assign({ 'X-Intake-Key': k }, body ? { 'Content-Type': 'application/json' } : {}) });
+    ok((await door('ping', 'ht_wrong')).status === 401, 'upload door: a wrong key is refused');
+    ok((await (await door('ping', key)).json()).ok, 'upload door: the new key opens it');
+    const paper = { paper: { key: 'ui-test:' + Date.now(), city: 'mtl', kind: 'notice', title: 'Avis UI test', body: 'Verdun', published: '2026-12-17',
+      pages: 1, lang: 'fr', text: 'Un avis.', source_url: 'https://example.com/a.pdf' },
+      findings: [{ title: 'Uploaded by the UI test', topic: 'zoning', status: 'proposed', lat: 45.466, lng: -73.566, excerpt: 'Un avis.', hit: 'Un avis.' }] };
+    const r1 = await (await door('paper', key, paper)).json(), r2 = await (await door('paper', key, paper)).json();
+    ok(r1.findings === 1 && r2.findings === 0, 'upload door: a paper goes in once ' + JSON.stringify([r1, r2]));
+    log.push('local key ' + key);
     await page('#admin/demo', () => $('.ad-demo'));
     ok(/Status:/.test($('.ad-demo').textContent), 'demo: status line');
     log.push('PASSED');

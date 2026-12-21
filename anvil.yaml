@@ -783,9 +783,10 @@ db_schema:
     server: full
     title: Watches (notices of interest)
 metadata:
-  description: "HappenTown reads Montréal and Riga council minutes, permits and zoning changes and tells you when one reaches your street, restaurant or hotel."
-  logo_img: "asset:icon-512.png"
-  title: "HappenTown: Montréal and Riga council papers, read for you"
+  description: HappenTown reads Montréal and Riga council minutes, permits and zoning changes and tells you when one reaches
+    your street, restaurant or hotel.
+  logo_img: asset:icon-512.png
+  title: 'HappenTown: Montréal and Riga council papers, read for you'
 name: HappenTown
 native_deps:
   head_html: |
@@ -846,7 +847,7 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="69wbt9u" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=997effd135">
-    <link rel="stylesheet" href="_/theme/app.css?v=e175e4ce65">
+    <link rel="stylesheet" href="_/theme/app.css?v=c88e5134e2">
     <meta name="ht-leaflet-js" content="_/theme/leaflet.js?v=b44787dc45">
     <meta name="ht-leaflet-css" content="_/theme/leaflet.css?v=ec929f1100">
     <script src="_/theme/ht-map.js?v=f71bceaf8c"></script>

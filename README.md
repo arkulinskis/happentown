@@ -43,6 +43,9 @@ RepeatingPanels). The look is a courtroom: walnut bench, brass rail, ivory court
   The reader drafts findings: rules always (agenda items split, topic by FR/EN/LV keywords, street from the gazetteer,
   dates, status, the sentence to highlight), then Claude when the App Secret `anthropic_api_key` is set. Keep / edit /
   drop each draft, **Enter into the record**: every watch is judged at once. Remove a paper (and its findings/notices).
+- **The morning run** (`tools/morning`, on the owner's PC): one desktop button collects the official Montréal and Riga papers,
+  has Claude read them, checks the result against the text and enters it here through the upload door (`Intake.py`,
+  key made at the desk). Details: `tools/morning/README.md`.
 - Admin page: overview (papers, findings, watches), feedback, users, demo data, Lifetime / Item sales / Paid plans kits.
 
 **Demo:** 10 fictional papers (6 Montréal in French, 4 Riga in Latvian) on real streets, 40 findings, 62 streets in

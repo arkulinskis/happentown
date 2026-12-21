@@ -45,7 +45,49 @@ class Desk(DeskTemplate):
         if st:
             self.reader.text = ("Reader: rules + Claude (%s)" % st["model"]) if st["claude"] else \
                 "Reader: rules only (add the App Secret anthropic_api_key for Claude)"
+        self.pc_key_field.visible = False
+        self.pc_copy.visible = False
+        self._pc()
         self._papers()
+
+    def _pc(self):
+        st = state.call_quiet("intake_status")
+        on = bool(st and st["connected"])
+        self.pc_remove.visible = on
+        self.pc_create.text = "Make a new key" if on else "Create a key"
+        if not on:
+            self.pc_note.text = ("Let your computer collect the official papers and enter them here. Create a key, then paste "
+                                 "it into the HappenTown window on your computer.")
+        elif st["last"]:
+            self.pc_note.text = "Connected. %s entered, the last one on %s." % (
+                state.plural(st["papers"], "paper"), ht.long_date(st["last"][:10]))
+        else:
+            self.pc_note.text = "A key exists. Nothing has been sent with it yet."
+
+    @handle("pc_create", "click")
+    def pc_create_click(self, **event_args):
+        if self.pc_remove.visible and not confirm("Make a new key? The old one stops working at once.",
+                                                  buttons=[("Make a new key", True), ("Keep the old one", False)]):
+            return
+        r = state.call("intake_key_create")
+        if r:
+            self._pc()
+            self.pc_key.text = r["key"]
+            self.pc_key_field.visible = True
+            self.pc_copy.visible = True
+
+    @handle("pc_copy", "click")
+    def pc_copy_click(self, **event_args):
+        if ht.copy_text(self.pc_key.text):
+            state.toast("Key copied.", "ok")
+
+    @handle("pc_remove", "click")
+    def pc_remove_click(self, **event_args):
+        if confirm("Disconnect? Your computer can't add papers until you create a new key.",
+                   buttons=[("Disconnect", True), ("Stay connected", False)]) and state.call("intake_key_remove"):
+            self.pc_key_field.visible = False
+            self.pc_copy.visible = False
+            self._pc()
 
     def _city(self):
         ht.seg({"mtl": self.c_mtl, "rix": self.c_rix}, self.city, {"mtl": "Montréal", "rix": "Riga"})

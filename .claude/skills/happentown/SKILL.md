@@ -133,6 +133,9 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
 - **A new topic:** Gazette.TOPICS (+ CITY_WIDE if it's a city-wide rule), Reader.KEYWORDS, role presets in ROLES.
 - **Demo content:** server_code/demo_content.py (dates relative: days_ago, hearing_in_days, deadline_in_days), then
   `python -I tools/content_check.py`. Keep it fictional: no real applicants; titles say "fictional example".
+- **The morning run** (`tools/morning`, read its README.md first): the owner's PC collects real papers, reads them with Claude
+  Code and posts to `server_code/Intake.py` (`/_/api/intake/ping|paper`, header X-Intake-Key). A new source = a class in
+  sources.py with `list` and `text`, added to `ALL`. New topic or status: also `reader.py` (test_morning.py compares the lists).
 - **The Claude reader:** `Reader.claude_pass` (raw HTTP to the Messages API, structured output, falls back to the
   rules on any error). It only ever sends public paper text. Model/version constants at the top of Reader.py.
 

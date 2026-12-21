@@ -43,6 +43,17 @@
         </div>
       </section>
 
+      <section class="ui-card ck-card" aria-labelledby="ck-pc">
+        <h2 id="ck-pc">Morning run</h2>
+        <anvil-component type="Label" name="pc_note" prop:role='["fine-print"]'></anvil-component>
+        <label class="ui-field" anvil:name="pc_key_field"><span>Your key <em>(shown once)</em></span><anvil-component type="TextBox" name="pc_key"></anvil-component></label>
+        <div class="ck-actions">
+          <anvil-component type="Button" name="pc_remove" prop:text="Disconnect" prop:role='["btn", "btn-ghost"]'></anvil-component>
+          <anvil-component type="Button" name="pc_copy" prop:text="Copy the key" prop:role='["btn", "btn-primary"]'></anvil-component>
+          <anvil-component type="Button" name="pc_create" prop:text="Create a key" prop:role='["btn", "btn-primary"]'></anvil-component>
+        </div>
+      </section>
+
       <section class="ck-list" aria-labelledby="ck-3">
         <h2 id="ck-3">Papers on the record</h2>
         <anvil-component type="RepeatingPanel" name="papers_panel" prop:item_template="HappenTown.Items.DeskPaperRow" prop:role='["paper-list"]'></anvil-component>

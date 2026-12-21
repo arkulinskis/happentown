@@ -290,6 +290,50 @@ as_user(ana)
 dk = call("get_docket")
 assert dk["counts"]["all"] > 0, "watches are re-judged after a reload"
 
+# ---------------------------------------------------------------------------------- the morning run's upload door
+def post(body, key):
+    anvil.server.request.headers = {"X-Intake-Key": key} if key else {}
+    anvil.server.request.body = json.dumps(body)
+    r = anvil.server.ENDPOINTS["/intake/paper"]()
+    return r.status, json.loads(r.body)
+
+
+for fn in ("intake_status", "intake_key_create", "intake_key_remove"):
+    assert denied(fn), fn + " is for admins"
+as_user(admin)
+key1 = ok(call("intake_key_create"))["key"]
+assert key1 not in json.dumps(T.app_settings.get(key="intake_key")["value"]), "only the key's hash is stored"
+as_user(None)
+door = {"paper": {"key": "mtl-avis:1", "city": "mtl", "kind": "notice", "title": "Avis public", "title_en": "Public notice",
+                  "body": "Verdun", "published": "2026-12-17", "pages": 3, "lang": "fr", "text": "x",
+                  "source_url": "http://example.com/a.pdf"},
+        "findings": [{"title": "Offices replace four homes", "summary": "s", "topic": "zoning", "status": "proposed",
+                      "address": "3782, rue Wellington", "lat": 45.46, "lng": -73.567, "borough": "Verdun", "excerpt": "e",
+                      "hit": "e", "hearing": "2027-01-11", "facts": [["Lot", "1 153 476"], "junk"]},
+                     {"title": "A point in the sea", "topic": "zoning", "status": "proposed", "lat": 0, "lng": 0}]}
+n0 = len(T.papers.search())
+assert post(door, "")[0] == 401 and post(door, "ht_wrong")[0] == 401 and len(T.papers.search()) == n0
+st, r = post(door, key1)
+assert st == 200 and r["findings"] == 2, r
+assert post(door, key1)[1]["findings"] == 0 and len(T.papers.search()) == n0 + 1, "the same paper twice is one paper"
+p = T.papers.get(key="mtl-avis:1")
+fs = {f["title"]: f for f in T.findings.search(paper=p)}
+assert fs["Offices replace four homes"]["hearing"] == dt.date(2027, 1, 11) and fs["A point in the sea"]["lat"] is None
+more = dict(door, paper=dict(door["paper"], text="y"), findings=[dict(door["findings"][0], title="A second batch")])
+assert post(more, key1)[1]["findings"] == 1 and p["findings_count"] == 3 and p["text"] == "x\n\ny", "a second batch joins the paper"
+assert post(dict(door, paper=dict(door["paper"], key="mtl-avis:2")), key1)[0] == 200
+for broken in ({}, {"paper": {}}, dict(door, findings=[]), dict(door, findings=["x"]),
+               dict(door, paper=dict(door["paper"], key="mtl-avis:3", city="paris")),
+               dict(door, paper=dict(door["paper"], key="mtl-avis:3"), findings=[{"title": "No topic here"}])):
+    assert post(broken, key1)[0] == 400, broken
+as_user(admin)
+assert call("intake_status")["papers"] == 2
+key2 = ok(call("intake_key_create"))["key"]
+assert post(door, key1)[0] == 401 and post(door, key2)[0] == 200, "a new key replaces the old one"
+ok(call("intake_key_remove"))
+assert post(door, key2)[0] == 401
+assert M["Gazette"].base_borough("Le Plateau-Mont-Royal (Mile End)") == "Le Plateau-Mont-Royal"
+
 # ---------------------------------------------------------------------------------- Privacy & Terms
 if "legal_server" in M:
     as_user(ana)
