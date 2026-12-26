@@ -1,0 +1,9 @@
+<div class="hn-follow">
+  <div class="hn-follow-main">
+    <a class="hn-ev-title" anvil:name="link"><anvil-component type="Label" name="title" prop:role='["inline"]' bind:text="self.item['title']"></anvil-component></a>
+    <anvil-component type="Label" name="line" prop:role='["hn-soft"]'></anvil-component>
+    <anvil-component type="Label" name="detail" prop:role='["hn-detail"]' bind:text="self.item['detail']"></anvil-component>
+  </div>
+  <anvil-component type="Button" name="fix_button" prop:text="Correct it" prop:role='["btn", "btn-sm", "btn-primary"]'></anvil-component>
+  <anvil-component type="Button" name="keep_button" prop:text="Nothing to change" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+</div>

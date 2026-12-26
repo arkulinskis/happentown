@@ -7,7 +7,8 @@ from ... import ht, router, state
 
 class Case(CaseTemplate):
     """#case/<finding id> (Operate): one finding in full. The plain summary, the original sentence highlighted on its
-    page, exhibits (facts), what you can do (letter, calendar, save), and, signed in, why it reaches you and your note."""
+    page, what happened next (papers with the same file number), what you can do (letter, steps, calendar, save), corrections, and,
+    signed in, why it reaches you and your note."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
@@ -28,7 +29,11 @@ class Case(CaseTemplate):
             self._hide_body()
             return
         self.case, self.mine = r["case"], r.get("mine") or {}
+        self.r = r
+        self.follow_button.tag.on = r["following"]
+        state.live(self.follow_note)
         self._fill(r["near"])
+        self._file(r)
 
     def _hide_body(self):
         self.grid.visible = False
@@ -43,11 +48,16 @@ class Case(CaseTemplate):
         self.title.text = c["title"]
         self.where.text = " · ".join([x for x in (c["address"], c["borough"]) if x])
         self.summary.text = c["summary"]
-        self.deadline.text = c["deadline_text"]
-        self.deadline.visible = bool(c["deadline_text"])
-        self.hearing.text = c["hearing_text"]
-        self.hearing.visible = bool(c["hearing_text"])
-        self.dates.visible = bool(c["deadline_text"] or c["hearing_text"])
+        for day, text, row, label, line, quote in (
+                (c["deadline"], c["deadline_text"], self.deadline_row, self.deadline, self.deadline_line, self.deadline_q),
+                (c["hearing"], c["hearing_text"], self.hearing_row, self.hearing, self.hearing_line, self.hearing_q)):
+            row.visible = bool(day)
+            if day:
+                said = c["deadline_line"] if label is self.deadline else c["hearing_line"]
+                label.text = "%s, %s" % (text, ht.long_date(day)) if ht.long_date(day) else text
+                line.text = "“%s”" % said if said else "The sentence with this date isn't in the quoted passage. Check the paper before you rely on it."
+                state.set_attr(quote, "lang", (c.get("paper") or {}).get("lang") if said else "en")
+        self.dates.visible = bool(c["deadline"] or c["hearing"])
         p = c.get("paper") or {}
         self.page.text = ("p. %d of %d" % (c["page"], p.get("pages") or c["page"])) if c["page"] else ""
         self.paper_title.text = " · ".join([x for x in (p.get("body"), p.get("title")) if x])
@@ -93,6 +103,55 @@ class Case(CaseTemplate):
         self.near_panel.items = near
         self.near_sec.visible = bool(near)
 
+    def _file(self, r):
+        """What happened next, the steps for this kind of file, the corrections."""
+        t, h = r["trail"], r["howto"]
+        self.outcome.text = t["outcome"]
+        self.outcome.role = ["hn-outcome", "is-decided"] if t["decided"] else ["hn-outcome"]
+        steps = t["steps"] + t["maybe"]
+        self.steps_panel.items = steps if len(steps) > 1 else []
+        self.steps_panel.visible = len(steps) > 1
+        self._follow_look()
+        self.how_title.text = "How to object or support: %s" % (h["title"][0].lower() + h["title"][1:])
+        self.how_panel.items = h["steps"]
+        self.how_note.text = "%s Official pages read on %s. Not legal advice." % (h["unclear"], ht.long_date(h["checked"]))
+        state.set_attr(self.how_link, "href", router.href("steps", h["city"], h["kind"]))
+        self.cor_panel.items = r["corrections"]
+        self.cor_sec.visible = bool(r["corrections"])
+        self.correct_button.visible = state.is_admin()
+
+    def _follow_look(self):
+        on = self.follow_button.tag.on
+        self.follow_button.text = "You follow this file" if on else "Tell me what happens next"
+        self.follow_button.role = ["btn", "ic-eye", "on"] if on else ["btn", "ic-eye"]
+        state.set_control_attr(self.follow_button, "aria-pressed", "true" if on else "false")
+        numbers = self.r["trail"]["numbers"]
+        self.follow_note.text = ("Your docket shows the next paper of this file. " if on else "") + (
+            "Papers are joined by file number %s." % numbers[0] if numbers else
+            "This paper prints no file number, so a later one can only be matched by its address.")
+
+    @handle("follow_button", "click")
+    def follow_button_click(self, **event_args):
+        if not state.me():
+            router.remember_after(anvil.js.window.location.hash)
+            router.go("auth", "signup")
+            return
+        r = state.call("follow_case", self.case["ref"], not self.follow_button.tag.on)
+        if r:
+            self.follow_button.tag.on = r["following"]
+            self._follow_look()
+
+    @handle("report_button", "click")
+    def report_button_click(self, **event_args):
+        from ...Dialogs.Misreading import Misreading
+        alert(Misreading(ref=self.case["ref"]), buttons=[], role="app-dialog")
+
+    @handle("correct_button", "click")
+    def correct_button_click(self, **event_args):
+        from ...Dialogs.CorrectFinding import CorrectFinding
+        if alert(CorrectFinding(ref=self.case["ref"]), buttons=[], role="app-dialog", large=True):
+            router.show()
+
     def _saved_look(self):
         saved = bool(self.mine and self.mine.get("saved"))
         self.save_button.text = "Saved to binder" if saved else "Save to binder"
@@ -122,7 +181,8 @@ class Case(CaseTemplate):
 
     @handle("copy_button", "click")
     def copy_button_click(self, **event_args):
-        url = anvil.js.window.location.href
+        here = anvil.js.window.location
+        url = str(here.origin) + str(here.pathname) + router.href("case", self.case["ref"])
         state.toast("Link copied." if ht.copy_text(url) else url, "ok")
 
     @handle("note_button", "click")

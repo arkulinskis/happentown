@@ -23,11 +23,17 @@ PAGES = {
     "paper": (None, "Paper"),
     "calendar": (None, "Hearings"),
     "desk": ("admin", "Clerk's desk"),
+    "street": (None, "Filed on your street"),
+    "hood": (None, "Borough pages"),
+    "steps": (None, "How to object or support"),
+    "corrections": (None, "Corrections"),
+    "week": ("user", "Weekly view"),
+    "clients": ("user", "Clients"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
 NAV = [("home", "Docket", "gavel"), ("watches", "Watches", "eye"), ("map", "Map", "map"), ("record", "Record", "book")]
-GUEST_NAV = [("record", "The record", "book"), ("map", "Map", "map"), ("calendar", "Hearings", "calendar")]
+GUEST_NAV = [("record", "The record", "book"), ("map", "Map", "map"), ("street", "Your street", "home"), ("hood", "Boroughs", "globe")]
 APP_NAME = "HappenTown"
 _r: dict = {"after": "", "listening": False}
 
@@ -67,6 +73,24 @@ def _form(name):
     if name == "desk":
         from .Pages.Desk import Desk
         return Desk
+    if name == "street":
+        from .Pages.StreetPage import StreetPage
+        return StreetPage
+    if name == "hood":
+        from .Pages.Hood import Hood
+        return Hood
+    if name == "steps":
+        from .Pages.Steps import Steps
+        return Steps
+    if name == "corrections":
+        from .Pages.Corrections import Corrections
+        return Corrections
+    if name == "week":
+        from .Pages.Week import Week
+        return Week
+    if name == "clients":
+        from .Pages.Clients import Clients
+        return Clients
     from .Pages.Admin import Admin
     return Admin
 

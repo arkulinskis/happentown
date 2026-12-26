@@ -1,0 +1,7 @@
+<section class="hn-guide">
+  <anvil-component type="Label" name="title" prop:role='["hn-h2"]' bind:text="self.item['title']"></anvil-component>
+  <anvil-component type="Label" name="fits" prop:role='["hn-soft"]' bind:text="self.item['fits']"></anvil-component>
+  <anvil-component type="RepeatingPanel" name="steps" prop:item_template="HappenTown.Items.StepRow" prop:role='["hn-how-list"]'></anvil-component>
+  <p class="hn-unclear"><b>What we couldn't settle.</b> <anvil-component type="Label" name="unclear" prop:role='["inline"]' bind:text="self.item['unclear']"></anvil-component></p>
+  <anvil-component type="Label" name="checked" prop:role='["fine-print"]'></anvil-component>
+</section>

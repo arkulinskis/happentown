@@ -1,0 +1,18 @@
+---
+custom_component: true
+properties: []
+events:
+  - name: picked
+    parameters:
+      - name: lat
+      - name: lng
+toolbox_item:
+  title: Pin on the building
+  group: HappenTown
+help_text: |
+  start(lat, lng) opens a small map with a fixed pin in the middle; moving the map raises picked(lat, lng).
+---
+<div class="hn-pinbox">
+  <anvil-component type="HappenTown.Components.LeafMap" name="leaf" prop:height="260px"></anvil-component>
+  <p class="hn-pin-help">Drag or tap the map, or use the arrow keys, until the pin stands on your building.</p>
+</div>

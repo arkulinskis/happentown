@@ -11,7 +11,7 @@
             <anvil-component type="Label" name="ref" prop:role='["fr-ref"]'></anvil-component>
             <anvil-component type="Label" name="topic" prop:role='["tag"]'></anvil-component>
             <anvil-component type="Label" name="status" prop:role='["tag", "tag-status"]'></anvil-component>
-            <anvil-component type="Label" name="demo" prop:text="Demo" prop:role='["tag", "tag-demo"]'></anvil-component>
+            <anvil-component type="Label" name="demo" prop:text="Fictional example" prop:role='["tag", "tag-demo"]'></anvil-component>
           </div>
           <anvil-component type="Label" name="title" prop:role='["page-title", "cs-title"]'></anvil-component>
           <anvil-component type="Label" name="where" prop:role='["cs-where"]'></anvil-component>
@@ -19,38 +19,44 @@
         <anvil-component type="HappenTown.Components.Stamp" name="stamp" prop:level="affects"></anvil-component>
       </header>
 
-      <div class="cs-grid" anvil:name="grid">
+      <div anvil:name="grid">
+      <div class="hn-claim">
+        <section aria-labelledby="cs-sum-h">
+          <h2 id="cs-sum-h">In plain words</h2>
+          <anvil-component type="Label" name="summary" prop:role='["cs-lead"]'></anvil-component>
+          <anvil-component type="Label" name="by" prop:text="Written by a computer from the paper beside it." prop:role='["fine-print"]'></anvil-component>
+          <dl class="hn-dates" anvil:name="dates">
+            <div anvil:name="deadline_row"><dt><anvil-component type="Label" name="deadline" prop:role='["hn-date"]'></anvil-component></dt><dd anvil:name="deadline_q"><anvil-component type="Label" name="deadline_line" prop:role='["inline"]'></anvil-component></dd></div>
+            <div anvil:name="hearing_row"><dt><anvil-component type="Label" name="hearing" prop:role='["hn-date"]'></anvil-component></dt><dd anvil:name="hearing_q"><anvil-component type="Label" name="hearing_line" prop:role='["inline"]'></anvil-component></dd></div>
+          </dl>
+        </section>
+        <section class="cs-sheet" aria-labelledby="cs-rec-h">
+          <div class="cs-sheet-head">
+            <h2 id="cs-rec-h">What the paper says</h2>
+            <anvil-component type="Label" name="page" prop:role='["cs-page"]'></anvil-component>
+          </div>
+          <anvil-component type="Label" name="paper_title" prop:role='["cs-paper"]'></anvil-component>
+          <p class="cs-quote" lang="fr" anvil:name="quote"><anvil-component type="Label" name="ex_before" prop:role='["inline"]'></anvil-component><mark class="cs-hit"><anvil-component type="Label" name="ex_hit" prop:role='["inline"]'></anvil-component></mark><anvil-component type="Label" name="ex_after" prop:role='["inline"]'></anvil-component></p>
+          <div class="cs-sheet-foot">
+            <a class="ui-btn sm" anvil:name="paper_link"><i class="ic ic-doc"></i>Open the paper</a>
+            <a class="ui-btn sm ghost" anvil:name="source_link" target="_blank" rel="noopener">Official page<i class="ic ic-arrow"></i></a>
+          </div>
+        </section>
+      </div>
+
+      <div class="cs-grid">
         <div class="cs-main">
-          <section class="cs-block cs-summary" aria-labelledby="cs-sum-h">
-            <h2 id="cs-sum-h">In plain words</h2>
-            <anvil-component type="Label" name="summary" prop:role='["cs-lead"]'></anvil-component>
-            <div class="cs-dates" anvil:name="dates">
-              <anvil-component type="Label" name="deadline" prop:role='["tag", "tag-due"]'></anvil-component>
-              <anvil-component type="Label" name="hearing" prop:role='["tag", "tag-due"]'></anvil-component>
+          <section class="hn-part" aria-labelledby="cs-next-h">
+            <h2 id="cs-next-h">What happened next</h2>
+            <anvil-component type="Label" name="outcome" prop:role='["hn-outcome"]'></anvil-component>
+            <anvil-component type="RepeatingPanel" name="steps_panel" prop:item_template="HappenTown.Items.TrailStep" prop:role='["hn-trail"]'></anvil-component>
+            <div class="ui-row">
+              <anvil-component type="Button" name="follow_button" prop:text="Tell me what happens next" prop:role='["btn", "ic-eye"]'></anvil-component>
+              <anvil-component type="Label" name="follow_note" prop:role='["fine-print"]'></anvil-component>
             </div>
           </section>
 
-          <section class="cs-block cs-record" aria-labelledby="cs-rec-h">
-            <div class="cs-sheet">
-              <div class="cs-sheet-head">
-                <h2 id="cs-rec-h">From the record</h2>
-                <anvil-component type="Label" name="page" prop:role='["cs-page"]'></anvil-component>
-              </div>
-              <anvil-component type="Label" name="paper_title" prop:role='["cs-paper"]'></anvil-component>
-              <p class="cs-quote" lang="fr" anvil:name="quote"><anvil-component type="Label" name="ex_before" prop:role='["inline"]'></anvil-component><mark class="cs-hit"><anvil-component type="Label" name="ex_hit" prop:role='["inline"]'></anvil-component></mark><anvil-component type="Label" name="ex_after" prop:role='["inline"]'></anvil-component></p>
-              <div class="cs-sheet-foot">
-                <a class="ui-btn sm" anvil:name="paper_link"><i class="ic ic-doc"></i>Open the whole paper</a>
-                <a class="ui-btn sm ghost" anvil:name="source_link" target="_blank" rel="noopener">Source<i class="ic ic-arrow"></i></a>
-              </div>
-            </div>
-          </section>
-
-          <section class="cs-block" anvil:name="facts_sec" aria-labelledby="cs-ex-h">
-            <h2 id="cs-ex-h">Exhibits</h2>
-            <anvil-component type="RepeatingPanel" name="facts_panel" prop:item_template="HappenTown.Items.FactRow" prop:role='["cs-facts"]'></anvil-component>
-          </section>
-
-          <section class="cs-block cs-act" aria-labelledby="cs-act-h">
+          <section class="hn-part" aria-labelledby="cs-act-h">
             <h2 id="cs-act-h">What you can do</h2>
             <anvil-component type="Label" name="action" prop:role='["cs-lead"]'></anvil-component>
             <anvil-component type="Label" name="contact" prop:role='["cs-contact"]'></anvil-component>
@@ -60,7 +66,25 @@
               <anvil-component type="Button" name="save_button" prop:text="Save to binder" prop:role='["btn", "ic-bookmark"]'></anvil-component>
               <anvil-component type="Button" name="copy_button" prop:text="Copy link" prop:role='["btn", "btn-ghost", "ic-link"]'></anvil-component>
             </div>
+            <details class="hn-fold">
+              <summary><anvil-component type="Label" name="how_title" prop:role='["inline"]'></anvil-component></summary>
+              <anvil-component type="RepeatingPanel" name="how_panel" prop:item_template="HappenTown.Items.StepRow" prop:role='["hn-how-list"]'></anvil-component>
+              <anvil-component type="Label" name="how_note" prop:role='["fine-print"]'></anvil-component>
+              <a class="hn-more" anvil:name="how_link">All steps and sources</a>
+            </details>
+            <details class="hn-fold" anvil:name="facts_sec">
+              <summary>Facts in the file</summary>
+              <anvil-component type="RepeatingPanel" name="facts_panel" prop:item_template="HappenTown.Items.FactRow" prop:role='["cs-facts"]'></anvil-component>
+            </details>
           </section>
+
+          <section class="hn-part" anvil:name="cor_sec" aria-labelledby="cs-cor-h">
+            <h2 id="cs-cor-h">Corrections</h2>
+            <anvil-component type="RepeatingPanel" name="cor_panel" prop:item_template="HappenTown.Items.CorrectionRow" prop:role='["hn-list"]'></anvil-component>
+          </section>
+
+          <p class="hn-report"><anvil-component type="Button" name="report_button" prop:text="Report a misreading" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+            <anvil-component type="Button" name="correct_button" prop:text="Correct this finding" prop:role='["btn", "btn-sm", "btn-ghost", "ic-edit"]'></anvil-component></p>
         </div>
 
         <aside class="cs-side">
@@ -90,6 +114,7 @@
             <anvil-component type="RepeatingPanel" name="near_panel" prop:item_template="HappenTown.Items.FindingRow" prop:role='["finding-list", "compact"]'></anvil-component>
           </section>
         </aside>
+      </div>
       </div>
       <div class="ui-empty" anvil:name="missing">
         <i class="ic ic-search"></i>

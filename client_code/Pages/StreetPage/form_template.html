@@ -1,0 +1,28 @@
+<anvil-form layout="HappenTown.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap hn-page">
+      <div class="hn-noprint">
+        <anvil-component type="Label" name="title" prop:text="Filed on your street" prop:role='["page-title"]'></anvil-component>
+        <p class="hn-lead">One page with the council papers around an address, each with its sentence and source. Print it for a neighbour, a tenant or the shop next door.</p>
+        <div class="hn-form">
+          <div class="ui-seg" role="group" aria-label="City">
+            <anvil-component type="Button" name="c_mtl" prop:text="Montréal" prop:role='["seg"]'></anvil-component>
+            <anvil-component type="Button" name="c_rix" prop:text="Riga" prop:role='["seg"]'></anvil-component>
+          </div>
+          <anvil-component type="TextBox" name="address_box"></anvil-component>
+          <anvil-component type="DropDown" name="radius_box"></anvil-component>
+          <anvil-component type="Button" name="make_button" prop:text="Make the page" prop:role='["btn", "btn-primary"]'></anvil-component>
+        </div>
+        <div class="ui-row">
+          <anvil-component type="Button" name="pin_button" prop:text="Put the pin on the building" prop:role='["btn", "btn-sm", "btn-ghost", "ic-map"]'></anvil-component>
+          <anvil-component type="Button" name="many_button" prop:text="Many addresses at once" prop:role='["btn", "btn-sm", "btn-ghost", "ic-columns"]'></anvil-component>
+          <anvil-component type="Button" name="print_button" prop:text="Print" prop:role='["btn", "btn-sm", "ic-doc"]'></anvil-component>
+          <anvil-component type="Button" name="copy_button" prop:text="Copy link" prop:role='["btn", "btn-sm", "btn-ghost", "ic-link"]'></anvil-component>
+        </div>
+        <anvil-component type="Label" name="message" prop:role='["msg-note"]' prop:visible="false"></anvil-component>
+      </div>
+      <anvil-component type="RepeatingPanel" name="sheets" prop:item_template="HappenTown.Items.SheetPage" prop:role='["hn-sheets"]'></anvil-component>
+      <p class="hn-soft hn-noprint">The address you type isn't stored. Fictional example papers can never be on this page.</p>
+    </div>
+  </anvil-block>
+</anvil-form>

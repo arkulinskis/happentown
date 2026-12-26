@@ -73,3 +73,30 @@ def seg(buttons, current, labels, counts=None):
         btn.text = labels[key] if n is None else "%s %d" % (labels[key], n)
         btn.role = ["seg", "on"] if key == current else ["seg"]
         state.set_control_attr(btn, "aria-pressed", "true" if key == current else "false")
+
+
+CENTRE = {"mtl": (45.5088, -73.5878), "rix": (56.9496, 24.1052)}
+
+
+def set_value(component, value):
+    """Move a plain <input> (the date sliders); leaves it alone when it is already there, so a drag isn't interrupted."""
+    node = anvil.js.get_dom_node(component)
+    if str(getattr(node, "value")) != str(value):
+        setattr(node, "value", str(value))
+
+
+def print_page():
+    getattr(window, "print")()
+
+
+def add_days(iso, n):
+    """'2026-12-20', 7 -> '2026-12-27'."""
+    y, m, d = [int(x) for x in iso[:10].split("-")]
+    return str(window.Date(window.Date.UTC(y, m - 1, d + int(n))).toISOString())[:10]
+
+
+def days_between(a, b):
+    def day(iso):
+        y, m, d = [int(x) for x in iso[:10].split("-")]
+        return window.Date.UTC(y, m - 1, d)
+    return int(round((day(b) - day(a)) / 86400000))

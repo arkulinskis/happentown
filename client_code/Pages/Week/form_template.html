@@ -1,0 +1,30 @@
+<anvil-form layout="HappenTown.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap hn-page">
+      <anvil-component type="Label" name="title" prop:text="Seven days around your address" prop:role='["page-title"]'></anvil-component>
+      <anvil-component type="Label" name="sub" prop:role='["hn-lead"]'></anvil-component>
+      <div class="hn-form hn-noprint" anvil:name="bar">
+        <anvil-component type="DropDown" name="watch_box"></anvil-component>
+        <anvil-component type="Button" name="prev_button" prop:text="Seven days earlier" prop:role='["btn"]'></anvil-component>
+        <anvil-component type="Button" name="next_button" prop:text="Seven days later" prop:role='["btn"]'></anvil-component>
+        <anvil-component type="Button" name="print_button" prop:text="Print" prop:role='["btn", "ic-doc"]'></anvil-component>
+        <anvil-component type="Button" name="csv_button" prop:text="Spreadsheet file" prop:role='["btn", "ic-columns"]'></anvil-component>
+      </div>
+      <div class="hn-table-wrap hn-noprint" anvil:name="table_part">
+        <anvil-component type="HappenTown.Components.BlockTable" name="table"></anvil-component>
+        <p class="hn-soft">A model, not your real street: the marker is your address, the ring is your circle, each flag stands at its real distance and direction.</p>
+      </div>
+      <anvil-component type="RepeatingPanel" name="sections" prop:item_template="HappenTown.Items.WeekSection" prop:role='["hn-weeks"]'></anvil-component>
+      <div class="ui-empty" anvil:name="empty">
+        <h2>No watch yet</h2>
+        <p>The weekly view looks around one of your watches. File one first.</p>
+        <a class="ui-btn primary" href="#watches/new">File a watch</a>
+      </div>
+      <section class="hn-invite hn-noprint" anvil:name="mail_part">
+        <h2>By email</h2>
+        <anvil-component type="CheckBox" name="mail_box"></anvil-component>
+        <anvil-component type="Label" name="mail_line" prop:role='["hn-soft"]'></anvil-component>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -1,0 +1,11 @@
+<div class="hn-row">
+<div class="hn-step" anvil:name="row">
+  <anvil-component type="Label" name="when" prop:role='["hn-when"]'></anvil-component>
+  <div class="hn-step-body">
+    <anvil-component type="Label" name="status" prop:role='["hn-step-status"]' bind:text="self.item['status_label']"></anvil-component>
+    <a class="hn-ev-title" anvil:name="link"><anvil-component type="Label" name="title" prop:role='["inline"]' bind:text="self.item['title']"></anvil-component></a>
+    <anvil-component type="Label" name="why" prop:role='["fine-print"]'></anvil-component>
+    <anvil-component type="HappenTown.Components.SourceLine" name="src" bind:source="self.item['source']"></anvil-component>
+  </div>
+</div>
+</div>

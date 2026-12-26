@@ -17,6 +17,10 @@
         <p>File one for your restaurant, your building or your home, or start from an example.</p>
         <anvil-component type="RepeatingPanel" name="samples_panel" prop:item_template="HappenTown.Items.SampleButton" prop:role='["sample-list"]'></anvil-component>
       </div>
+      <section class="wt-more" anvil:name="follow_part">
+        <h2 class="wt-h">Files you follow</h2>
+        <anvil-component type="RepeatingPanel" name="follows_panel" prop:item_template="HappenTown.Items.FollowRow" prop:role='["hn-follows"]'></anvil-component>
+      </section>
       <section class="wt-more" anvil:name="more">
         <h2 class="wt-h">More examples to try</h2>
         <p class="muted">Each one is a real street with fictional demo filings around it.</p>

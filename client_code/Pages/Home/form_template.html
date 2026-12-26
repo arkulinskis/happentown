@@ -13,6 +13,10 @@
       </div>
       <div class="dk-grid">
         <div class="dk-main">
+          <section class="hn-news" anvil:name="news_part" aria-labelledby="dk-news-h">
+            <h2 id="dk-news-h">What happened next</h2>
+            <anvil-component type="RepeatingPanel" name="news_panel" prop:item_template="HappenTown.Items.FollowRow" prop:role='["hn-follows"]'></anvil-component>
+          </section>
           <div class="ui-seg dk-filters" role="group" aria-label="Show">
             <anvil-component type="Button" name="f_all" prop:text="All" prop:role='["seg"]'></anvil-component>
             <anvil-component type="Button" name="f_affects" prop:text="Affects you" prop:role='["seg"]'></anvil-component>
@@ -36,16 +40,16 @@
           </div>
         </div>
         <aside class="dk-side">
-          <section class="ui-card dk-box">
+          <section class="hn-aside">
             <h2 class="dk-h"><i class="ic ic-calendar"></i>Coming up</h2>
             <anvil-component type="RepeatingPanel" name="soon_panel" prop:item_template="HappenTown.Items.HearingRow" prop:role='["hearing-list", "compact"]'></anvil-component>
             <anvil-component type="Label" name="no_soon" prop:text="No hearings or deadlines in the next 60 days on your docket." prop:role='["fine-print"]'></anvil-component>
             <a class="dk-more" href="#calendar">The full court calendar <i class="ic ic-arrow"></i></a>
           </section>
-          <section class="ui-card dk-box dk-week">
+          <section class="hn-aside dk-week">
             <h2 class="dk-h"><i class="ic ic-doc"></i>This week in the record</h2>
             <anvil-component type="Label" name="week_label" prop:role='["dk-week-text"]'></anvil-component>
-            <a class="dk-more" href="#record">Browse the record <i class="ic ic-arrow"></i></a>
+            <a class="dk-more" href="#week">Seven days around your address <i class="ic ic-arrow"></i></a>
             <a class="dk-more" href="#map">See it on the map <i class="ic ic-arrow"></i></a>
           </section>
         </aside>

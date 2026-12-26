@@ -26,6 +26,7 @@ class Home(HomeTemplate):
             btn.add_event_handler("click", self._filter_click)
         self.notices_panel.add_event_handler("x-changed", self._changed)
         self.samples_panel.add_event_handler("x-sample", self._sample)
+        self.news_panel.add_event_handler("x-changed", self._load)
         self._load()
 
     def _load(self, **event_args):
@@ -45,6 +46,8 @@ class Home(HomeTemplate):
                 ", " + first if first else "")
         ht.seg(self.buttons, self.which, LABELS, c)
         self.notices_panel.items = d["items"]
+        self.news_panel.items = d["news"]
+        self.news_part.visible = bool(d["news"])
         self.no_watches.visible = not d["watches"]
         self.no_match.visible = bool(d["watches"]) and not d["items"]
         self.no_match_text.text = EMPTY.get(self.which, "") or "Your watches don't reach anything on the record yet."

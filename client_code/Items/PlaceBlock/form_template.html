@@ -1,0 +1,11 @@
+<section class="hn-place">
+  <div class="hn-place-head">
+    <div><anvil-component type="Label" name="address" prop:role='["hn-h2"]' bind:text="self.item['address']"></anvil-component>
+      <anvil-component type="Label" name="line" prop:role='["hn-soft"]'></anvil-component></div>
+    <div class="ui-row hn-noprint">
+      <anvil-component type="Button" name="pin_button" prop:text="Put the pin on the building" prop:role='["btn", "btn-sm", "ic-map"]'></anvil-component>
+      <anvil-component type="Button" name="remove_button" prop:text="Remove" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+    </div>
+  </div>
+  <anvil-component type="RepeatingPanel" name="rows" prop:item_template="HappenTown.Items.EvidenceRow" prop:role='["hn-list"]'></anvil-component>
+</section>

@@ -1,0 +1,28 @@
+---
+custom_component: true
+properties: []
+events:
+  - name: open_case
+    parameters:
+      - name: ref
+  - name: moved
+    parameters:
+      - name: key
+toolbox_item:
+  title: City block on a table
+  group: HappenTown
+help_text: |
+  The walnut-table model (theme/assets/hap-nd.js). Call show(data), set_day(iso), set_marker(key).
+---
+<div class="hn-stage-host">
+<div class="hn-stage" anvil:name="stage" role="img" aria-label="A model of a city block with paper flags where council papers were filed">
+  <svg class="nd-still" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <path d="M60 70h520l54 236H6z" fill="#5a3a24"/><path d="M72 78h496l46 214H26z" fill="#efe8d8" stroke="#b8913f" stroke-width="3"/>
+    <path d="M52 168h536l10 44H42z" fill="#c9bfab"/><path d="M356 78h44l22 214h-50z" fill="#c9bfab"/>
+    <g fill="#a4583f"><path d="M140 96h70v64h-70z"/><path d="M86 226h70v44H86z"/></g><g fill="#c9bca2"><path d="M222 84h62v76h-62z"/><path d="M170 226h66v44h-66z"/><path d="M430 60h88v100h-88z"/></g>
+    <path d="M262 228h72v42h-72zM296 92h44v68h-44z" fill="#6f7c80"/>
+    <g stroke="#3b2618" stroke-width="2"><path d="M176 178v-54M300 210v-52M452 214v-54"/></g>
+    <g fill="#fffaf0" stroke="#9b2a1d" stroke-width="2"><path d="M176 124h46v28h-46zM300 158h46v28h-46zM452 160h46v28h-46z"/></g>
+  </svg>
+</div>
+</div>

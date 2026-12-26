@@ -115,7 +115,7 @@ def get_docket(which="all"):
         rows = [n for n in rows if n["saved"]]
     rows.sort(key=lambda n: (C.iso(n["finding"]["published"]) or "", -G.LEVEL_RANK.get(n["level"], 9)), reverse=True)
     items = [notice_dict(n) for n in rows[:150]]
-    soon = []
+    soon: list = []
     for n in _best_per_finding(app_tables.notices.search(user=me)):
         f = n["finding"]
         for kind, d in (("deadline", f["deadline"]), ("hearing", f["hearing"])):

@@ -20,11 +20,14 @@ class HearingRow(HearingRowTemplate):
         self.row.classes["is-soon"] = n <= 7
         state.set_attr(self.link, "href", router.href("case", it["finding_id"]))
         state.set_attr(self.link, "aria-label", "%s %s: %s" % (it["label"], ht.long_date(it["date"]), it["title"]))
-        bits = [it.get("ref"), it.get("address"), it.get("city_label"), it.get("topic_label")]
+        bits = ["Fictional example" if it.get("demo") else "", it.get("ref"), it.get("address"), it.get("city_label"), it.get("topic_label")]
         self.meta.text = " · ".join([b for b in bits if b])
         compact = bool(it.get("_compact", True))
         self.ics_button.visible = not compact
         self.meta.visible = not compact
+        self.line.visible = not compact
+        self.line.text = "“%s”" % it["line"] if it.get("line") else "The sentence with this date isn't in the quoted passage. Check the paper."
+        self.src.source = None if compact else it.get("source")
         state.set_attr(self.ics_button, "data-key", "ics-" + it["key"])
 
     @handle("ics_button", "click")

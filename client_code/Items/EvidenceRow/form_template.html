@@ -1,0 +1,9 @@
+<div class="hn-ev-host">
+  <article class="hn-ev">
+    <anvil-component type="Label" name="meta" prop:role='["hn-meta"]'></anvil-component>
+    <a class="hn-ev-title" anvil:name="link"><anvil-component type="Label" name="title" prop:role='["fr-title-text"]' bind:text="self.item['title']"></anvil-component></a>
+    <anvil-component type="Label" name="summary" prop:role='["nc-summary"]' bind:text="self.item['summary']"></anvil-component>
+    <anvil-component type="Label" name="due" prop:role='["fr-due"]'></anvil-component>
+    <anvil-component type="HappenTown.Components.SourceLine" name="src" prop:expanded="true" bind:source="self.item['source']"></anvil-component>
+  </article>
+</div>

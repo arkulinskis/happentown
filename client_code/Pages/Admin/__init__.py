@@ -56,15 +56,10 @@ class Admin(AdminTemplate):
         from ...Dialogs.LifetimeSales import LifetimeSales
         alert(LifetimeSales(), buttons=[], role="app-dialog", large=True)
 
-    @handle("plans_button", "click")
-    def plans_button_click(self, **event_args):
-        from ...Dialogs.PlanAdmin import PlanAdmin
-        alert(PlanAdmin(), buttons=[], role="app-dialog", large=True)
-
-    @handle("items_button", "click")
-    def items_button_click(self, **event_args):
-        from ...Dialogs.ItemSales import ItemSales
-        alert(ItemSales(), buttons=[], role="app-dialog", large=True)
+    @handle("mail_button", "click")
+    def mail_button_click(self, **event_args):
+        from ...Dialogs.WeeklyMail import WeeklyMail
+        alert(WeeklyMail(), buttons=[], role="app-dialog", large=True)
 
     @handle("f_new", "click")
     def f_new_click(self, **event_args):

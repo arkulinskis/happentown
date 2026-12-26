@@ -18,6 +18,16 @@
           <anvil-component type="Button" name="w_mine" prop:text="My watches" prop:role='["seg"]'></anvil-component>
         </div>
       </div>
+      <section class="hn-sub" anvil:name="mine_part" aria-labelledby="cl-sub-h">
+        <h2 id="cl-sub-h">Your own dates in your calendar</h2>
+        <p class="hn-soft">The deadlines and hearings of your watches and of the files you follow. The address updates by itself; anyone who has it can read those dates, so keep it private.</p>
+        <div class="ui-row">
+          <anvil-component type="Button" name="file_button" prop:text="Download my dates" prop:role='["btn", "btn-sm", "ic-calendar"]'></anvil-component>
+          <anvil-component type="Button" name="feed_button" prop:role='["btn", "btn-sm", "btn-ghost", "ic-link"]'></anvil-component>
+          <anvil-component type="Button" name="stop_button" prop:text="Close the address" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+        </div>
+        <div class="hn-url" anvil:name="url_part"><anvil-component type="TextBox" name="url_box"></anvil-component><anvil-component type="Button" name="copy_button" prop:text="Copy" prop:role='["btn", "btn-sm"]'></anvil-component></div>
+      </section>
       <anvil-component type="Label" name="count" prop:role='["fine-print", "rc-count"]'></anvil-component>
       <anvil-component type="RepeatingPanel" name="events_panel" prop:item_template="HappenTown.Items.HearingRow" prop:role='["hearing-list"]'></anvil-component>
       <div class="ui-empty" anvil:name="empty">

@@ -1,0 +1,13 @@
+<div class="ui hn-dlg-mail">
+  <h2 class="dlg-h">Weekly mail</h2>
+  <anvil-component type="Label" name="line" prop:role='["hn-lead"]'></anvil-component>
+  <p class="hn-soft">It never sends by itself. Look at the preview, fill in who sends it, switch it on, then press Send once a week.</p>
+  <anvil-component type="Button" name="preview_button" prop:text="Show the preview" prop:role='["btn"]'></anvil-component>
+  <div class="hn-mail-preview" anvil:name="preview"><anvil-component type="Label" name="subject" prop:role='["hn-h2"]'></anvil-component><anvil-component type="Label" name="body" prop:role='["hn-pre"]'></anvil-component></div>
+  <label class="ui-field"><span>Business name and postal address <em>(printed under every mail)</em></span><anvil-component type="TextBox" name="postal_box"></anvil-component></label>
+  <div class="dlg-actions">
+    <anvil-component type="Button" name="close_button" prop:text="Close" prop:role='["btn", "btn-ghost"]'></anvil-component>
+    <anvil-component type="Button" name="switch_button" prop:role='["btn"]'></anvil-component>
+    <anvil-component type="Button" name="send_button" prop:text="Send this week's mail" prop:role='["btn", "btn-primary", "ic-mail"]'></anvil-component>
+  </div>
+</div>

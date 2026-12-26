@@ -231,7 +231,7 @@ def get_week(watch_id="", end=""):
         return dict(C.fail("Other watches and earlier weeks are part of the one-time unlock."), locked=True)
     got = week_of(w, end)
     entered, _new = S.record_updated(w["city"])
-    return C.ok(watch={"id": w.get_id(), "name": w["name"], "address": w["address"], "radius_text": G.distance_text(w["radius"] or 300),
+    return C.ok(watch={"id": w.get_id(), "name": w["name"], "address": w["address"], "lat": w["lat"], "lng": w["lng"], "radius": w["radius"] or 300, "radius_text": G.distance_text(w["radius"] or 300),
                        "city_label": G.CITIES[w["city"]], "city": w["city"]},
                 sections=[{"key": k, "label": label, "items": got[k]} for k, label in SECTIONS], start=C.iso(end - dt.timedelta(days=6)), end=C.iso(end),
                 prev=C.iso(end - dt.timedelta(days=7)), next=C.iso(end + dt.timedelta(days=7)) if end + dt.timedelta(days=7) <= today else "",

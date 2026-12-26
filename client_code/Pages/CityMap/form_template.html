@@ -11,7 +11,30 @@
           <anvil-component type="Button" name="c_rix" prop:text="Riga" prop:role='["seg"]'></anvil-component>
         </div>
       </div>
-      <div class="mp-legend" aria-label="What the colours mean">
+      <div class="hn-time">
+        <div class="hn-time-top">
+          <anvil-component type="Label" name="day_label" prop:role='["hn-day"]'></anvil-component>
+          <div class="ui-row">
+            <anvil-component type="Button" name="back_button" prop:text="3 months back" prop:role='["btn", "btn-sm"]'></anvil-component>
+            <anvil-component type="Button" name="today_button" prop:text="Today" prop:role='["btn", "btn-sm"]'></anvil-component>
+            <anvil-component type="Button" name="ahead_button" prop:text="3 months ahead" prop:role='["btn", "btn-sm"]'></anvil-component>
+          </div>
+        </div>
+        <input type="range" class="hn-range" anvil:name="slider" min="0" max="300" value="0" aria-label="Show the city on this day" anvil:on-dom:input="self.slide">
+        <anvil-component type="Label" name="tally" prop:role='["hn-soft"]'></anvil-component>
+        <div class="ui-seg" role="group" aria-label="Colour the pins by">
+          <anvil-component type="Button" name="k_verdict" prop:text="Colour by verdict" prop:role='["seg"]'></anvil-component>
+          <anvil-component type="Button" name="k_stage" prop:text="Colour by stage" prop:role='["seg"]'></anvil-component>
+        </div>
+      </div>
+      <div class="mp-legend" anvil:name="stage_keys" aria-label="What the colours mean">
+        <span class="mp-key hn-planned">Planned or asked for</span>
+        <span class="mp-key hn-underway">Under way on that day</span>
+        <span class="mp-key hn-finished">Finished by then</span>
+        <span class="mp-key hn-decided">Decided, no work dates printed</span>
+        <span class="mp-key hn-refused">Refused</span>
+      </div>
+      <div class="mp-legend" anvil:name="verdict_keys" aria-label="What the colours mean">
         <span class="mp-key lv-affects">Affects you</span>
         <span class="mp-key lv-look">Worth a look</span>
         <span class="mp-key lv-record">For the record</span>
@@ -20,7 +43,7 @@
       </div>
       <anvil-component type="HappenTown.Components.LeafMap" name="leaf" prop:height="min(68vh, 640px)"></anvil-component>
       <p class="mp-note small muted" anvil:name="guest_note">Sign in and file a watch to see your circles and which pins reach you. <a href="#auth/signup">File a watch</a></p>
-      <p class="mp-note small muted">Map data &copy; OpenStreetMap contributors. Pins sit on the street a finding names; check the original paper for the exact lot.</p>
+      <p class="mp-note small muted">Map data &copy; OpenStreetMap contributors. Under way and finished go by the days a paper prints, never by a guess. Pins sit on the street a finding names; check the original paper for the exact lot.</p>
     </div>
   </anvil-block>
 </anvil-form>

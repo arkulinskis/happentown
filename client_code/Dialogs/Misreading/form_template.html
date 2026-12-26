@@ -1,0 +1,23 @@
+<div class="ui hn-dlg-mis">
+  <h2 class="dlg-h">Report a misreading</h2>
+  <div anvil:name="ask">
+    <p class="hn-soft">One press sends it. Nobody sees who reported it: your name and account aren't stored with the report.</p>
+    <div class="hn-choices">
+      <anvil-component type="Button" name="b_summary" prop:text="The summary is wrong" prop:role='["btn"]'></anvil-component>
+      <anvil-component type="Button" name="b_date" prop:text="A date is wrong" prop:role='["btn"]'></anvil-component>
+      <anvil-component type="Button" name="b_place" prop:text="The place is wrong" prop:role='["btn"]'></anvil-component>
+      <anvil-component type="Button" name="b_status" prop:text="The status is wrong" prop:role='["btn"]'></anvil-component>
+      <anvil-component type="Button" name="b_private" prop:text="It names a private person" prop:role='["btn"]'></anvil-component>
+      <anvil-component type="Button" name="b_other" prop:text="Something else" prop:role='["btn"]'></anvil-component>
+    </div>
+  </div>
+  <div anvil:name="done_part">
+    <anvil-component type="Label" name="thanks" prop:text="Sent. The clerk compares it with the paper. If the wording changes, the case shows the date, the old and the new words." prop:role='["hn-lead"]'></anvil-component>
+    <label class="ui-field"><span>Add a line for the clerk <em>(optional, no personal details please)</em></span>
+      <anvil-component type="TextArea" name="detail_box" prop:height="90" prop:placeholder="The paper says 14 seats, not 18."></anvil-component></label>
+  </div>
+  <div class="dlg-actions">
+    <anvil-component type="Button" name="close_button" prop:text="Close" prop:role='["btn", "btn-ghost"]'></anvil-component>
+    <anvil-component type="Button" name="send_button" prop:text="Add this line" prop:role='["btn", "btn-primary"]'></anvil-component>
+  </div>
+</div>

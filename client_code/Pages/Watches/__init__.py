@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import WatchesTemplate
-from ... import state
+from ... import lifetime, state
 
 
 class Watches(WatchesTemplate):
@@ -14,7 +14,9 @@ class Watches(WatchesTemplate):
         self.watches_panel.add_event_handler("x-edit", self._edit)
         self.samples_panel.add_event_handler("x-sample", self._sample)
         self.more_panel.add_event_handler("x-sample", self._sample)
+        self.follows_panel.add_event_handler("x-changed", self._follows)
         self._load()
+        self._follows()
         if args and args[0] == "new":
             self.new_button_click()
 
@@ -31,7 +33,12 @@ class Watches(WatchesTemplate):
         self.more_panel.items = left if ws else []
         self.more.visible = bool(ws) and bool(left)
         self.limit.text = "%d of %d watches used." % (len(ws), d["max"]) if ws else ""
-        self.new_button.enabled = len(ws) < d["max"]
+        self.d = d
+
+    def _follows(self, **event_args):
+        files = (state.call_quiet("list_follows") or {"files": []})["files"]
+        self.follows_panel.items = files
+        self.follow_part.visible = bool(files)
 
     def _sample(self, key, **event_args):
         r = state.call("add_sample_watch", key)
@@ -48,6 +55,10 @@ class Watches(WatchesTemplate):
 
     @handle("new_button", "click")
     def new_button_click(self, **event_args):
+        if len(self.d["watches"]) >= self.d["max"]:
+            if self.d["max"] > self.d["free_max"] or lifetime.gate("More than %d watches" % self.d["free_max"]):
+                state.toast("You have all %d watches. Remove one first." % self.d["max"], "error")
+            return
         from ...Dialogs.WatchEdit import WatchEdit
         r = alert(WatchEdit(), buttons=[], role="app-dialog", large=True)
         if r:

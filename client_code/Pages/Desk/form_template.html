@@ -54,6 +54,12 @@
         </div>
       </section>
 
+      <section class="ck-list" anvil:name="mis_part" aria-labelledby="ck-mis">
+        <h2 id="ck-mis">Reported misreadings</h2>
+        <anvil-component type="Label" name="mis_note" prop:role='["fine-print"]'></anvil-component>
+        <anvil-component type="RepeatingPanel" name="mis_panel" prop:item_template="HappenTown.Items.MisreadingRow" prop:role='["hn-follows"]'></anvil-component>
+      </section>
+
       <section class="ck-list" aria-labelledby="ck-3">
         <h2 id="ck-3">Papers on the record</h2>
         <anvil-component type="RepeatingPanel" name="papers_panel" prop:item_template="HappenTown.Items.DeskPaperRow" prop:role='["paper-list"]'></anvil-component>

@@ -1,0 +1,14 @@
+<anvil-form layout="HappenTown.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap hn-page">
+      <h1 class="hn-h1">How to object or support</h1>
+      <p class="hn-lead">Steps per kind of file, each from an official page. The day printed in your paper comes first. This is information, not legal advice.</p>
+      <div class="ui-seg" role="group" aria-label="City">
+        <anvil-component type="Button" name="c_mtl" prop:text="Montréal" prop:role='["seg"]'></anvil-component>
+        <anvil-component type="Button" name="c_rix" prop:text="Riga" prop:role='["seg"]'></anvil-component>
+      </div>
+      <anvil-component type="RepeatingPanel" name="guides" prop:item_template="HappenTown.Items.GuideCard" prop:role='["hn-guides"]'></anvil-component>
+      <a class="hn-more" anvil:name="all_link">All kinds of files</a>
+    </div>
+  </anvil-block>
+</anvil-form>

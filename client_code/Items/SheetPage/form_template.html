@@ -1,0 +1,18 @@
+<article class="hn-sheet">
+  <header class="hn-sheet-head">
+    <anvil-component type="Label" name="title" prop:role='["hn-sheet-title"]'></anvil-component>
+    <anvil-component type="Label" name="about" prop:role='["hn-soft"]'></anvil-component>
+  </header>
+  <anvil-component type="Label" name="updated" prop:role='["hn-updated"]'></anvil-component>
+  <anvil-component type="RepeatingPanel" name="rows" prop:item_template="HappenTown.Items.EvidenceRow" prop:role='["hn-list"]'></anvil-component>
+  <anvil-component type="Label" name="none" prop:role='["hn-none"]'></anvil-component>
+  <anvil-component type="Label" name="rest" prop:role='["hn-soft"]'></anvil-component>
+  <footer class="hn-sheet-foot">
+    <div>
+      <b>What this page doesn't cover</b>
+      <anvil-component type="Label" name="missing" prop:role='["hn-soft"]'></anvil-component>
+      <anvil-component type="Label" name="made" prop:role='["hn-soft"]'></anvil-component>
+    </div>
+    <figure class="hn-qr"><div anvil:name="qr" role="img" aria-label="QR code that opens this check"></div><figcaption>Check it yourself<br><anvil-component type="Label" name="where" prop:role='["inline"]'></anvil-component></figcaption></figure>
+  </footer>
+</article>

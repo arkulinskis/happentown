@@ -1,0 +1,36 @@
+<anvil-form layout="HappenTown.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap hn-page">
+      <div anvil:name="list_part">
+        <h1 class="hn-h1">Your borough, week by week</h1>
+        <p class="hn-lead">A public page for every borough: what entered the record in the last seven days, with sentences and sources.</p>
+        <div class="hn-cities">
+          <section><h2>Montréal</h2><anvil-component type="RepeatingPanel" name="mtl_panel" prop:item_template="HappenTown.Items.HoodLink" prop:role='["hn-hoods"]'></anvil-component></section>
+          <section><h2>Riga</h2><anvil-component type="RepeatingPanel" name="rix_panel" prop:item_template="HappenTown.Items.HoodLink" prop:role='["hn-hoods"]'></anvil-component></section>
+        </div>
+      </div>
+      <div anvil:name="page_part">
+        <nav class="cs-crumb hn-noprint" aria-label="Breadcrumb"><a href="#hood">All boroughs</a></nav>
+        <anvil-component type="Label" name="title" prop:role='["page-title"]'></anvil-component>
+        <anvil-component type="Label" name="sub" prop:role='["hn-lead"]'></anvil-component>
+        <div class="ui-row hn-noprint">
+          <a class="ui-btn sm" anvil:name="prev_link">Seven days earlier</a>
+          <a class="ui-btn sm" anvil:name="next_link">Seven days later</a>
+          <anvil-component type="Button" name="share_button" prop:text="Copy link" prop:role='["btn", "btn-sm", "ic-link"]'></anvil-component>
+          <anvil-component type="Button" name="print_button" prop:text="Print" prop:role='["btn", "btn-sm", "btn-ghost", "ic-doc"]'></anvil-component>
+          <a class="ui-btn sm ghost" anvil:name="example_link"><anvil-component type="Label" name="example_text" prop:role='["inline"]'></anvil-component></a>
+        </div>
+        <anvil-component type="RepeatingPanel" name="rows" prop:item_template="HappenTown.Items.EvidenceRow" prop:role='["hn-list"]'></anvil-component>
+        <div class="hn-quiet" anvil:name="empty">
+          <h2>Nothing in these seven days</h2>
+          <anvil-component type="Label" name="empty_text" prop:role='["hn-soft"]'></anvil-component>
+        </div>
+        <section class="hn-invite hn-noprint">
+          <h2>Is your address nearby?</h2>
+          <p>File a watch and your docket shows every paper that reaches it. Free.</p>
+          <a class="ui-btn primary" href="#watches/new">Watch my address</a>
+        </section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

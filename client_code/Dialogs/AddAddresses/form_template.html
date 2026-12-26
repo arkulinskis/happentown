@@ -1,0 +1,14 @@
+<div class="ui hn-dlg-add">
+  <h2 class="dlg-h">Add addresses</h2>
+  <div class="ui-seg" role="group" aria-label="City">
+    <anvil-component type="Button" name="c_mtl" prop:text="Montréal" prop:role='["seg"]'></anvil-component>
+    <anvil-component type="Button" name="c_rix" prop:text="Riga" prop:role='["seg"]'></anvil-component>
+  </div>
+  <p class="hn-soft">One address per line. Write the building's address only, not who lives there.</p>
+  <anvil-component type="TextArea" name="lines_box" prop:height="180"></anvil-component>
+  <anvil-component type="Label" name="message" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+  <div class="dlg-actions">
+    <anvil-component type="Button" name="cancel_button" prop:text="Cancel" prop:role='["btn", "btn-ghost"]'></anvil-component>
+    <anvil-component type="Button" name="add_button" prop:text="Add them" prop:role='["btn", "btn-primary", "ic-plus"]'></anvil-component>
+  </div>
+</div>

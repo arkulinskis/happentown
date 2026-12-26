@@ -6,6 +6,7 @@ When the old wording named a private person it is not kept or shown: only the fa
 Reports and corrections use the finding's ref, so they survive a reload of the demo.
 """
 import datetime as dt
+from typing import Any
 
 import anvil.server
 import anvil.tables as tables
@@ -33,8 +34,8 @@ def report_misreading(finding_id, what):
     if C.rate_limited("misreading", 12, 3600):
         return C.fail("That's a lot of reports in one hour. Please try again later.")
     r = app_tables.misreadings.add_row(ref=f["ref"], what=what, detail="", status="new", created=C.now(), note="")
-    mine = list(anvil.server.session.get("misreadings") or [])
-    anvil.server.session["misreadings"] = (mine + [r.get_id()])[-20:]
+    session: Any = anvil.server.session
+    session["misreadings"] = (list(session.get("misreadings") or []) + [r.get_id()])[-20:]
     return C.ok(report=r.get_id())
 
 

@@ -16,7 +16,7 @@ class NoticeCard(NoticeCardTemplate):
         where = it["address"] or it["borough"]
         if it.get("distance_text") and it.get("watch_name"):
             where += " · %s from %s" % (it["distance_text"], it["watch_name"])
-        self.where.text = where
+        self.where.text = " · ".join([x for x in ("Fictional example" if it["demo"] else "", it["topic_label"], where) if x])
         self.dot.visible = not it["read"]
         self.card.classes["unread"] = not it["read"]
         for k in ("affects", "look", "record"):

@@ -1,0 +1,10 @@
+<anvil-form layout="HappenTown.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap hn-page">
+      <h1 class="hn-h1">Corrections</h1>
+      <p class="hn-lead">What the reader got wrong, with the old and the new wording. Found another one? Open the case and press "Report a misreading".</p>
+      <anvil-component type="RepeatingPanel" name="rows" prop:item_template="HappenTown.Items.CorrectionRow" prop:role='["hn-list"]'></anvil-component>
+      <div class="hn-quiet" anvil:name="empty"><h2>No corrections yet</h2><p class="hn-soft">That can also mean nobody has reported one.</p></div>
+    </div>
+  </anvil-block>
+</anvil-form>

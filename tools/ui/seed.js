@@ -31,8 +31,27 @@
     if (hotel) { hotel.click(); await until(() => $$('.wc').length >= 2, 'second watch', 30000); }
     window.UI_READY = false; location.hash = '#home';
     await until(() => window.UI_READY && $$('.nc').length, 'docket', 30000);
-    const link = $('.nc .nc-title');
-    window.SEED = { home: '#home', case: link ? link.getAttribute('href') : '#record' };
+    // a client with two addresses (inside the free limits)
+    window.UI_READY = false; location.hash = '#clients';
+    const btn = (box, words) => $$(box + ' button').find((b) => words.test(b.textContent));
+    await until(() => window.UI_READY && btn('.hn-page', /Add a client/), 'clients');
+    btn('.hn-page', /Add a client/).click();
+    await until(() => $('.hn-dlg-client input'), 'client dialog');
+    type($('.hn-dlg-client input'), 'Maple Property Management');
+    btn('.hn-dlg-client', /^\s*Save\s*$/).click();
+    await until(() => /^#clients\/./.test(location.hash) && window.UI_READY && !$('.hn-dlg-client'), 'client page', 30000);
+    const client = location.hash;
+    btn('.hn-page', /Add addresses/).click();
+    await until(() => $('.hn-dlg-add textarea'), 'address dialog');
+    type($('.hn-dlg-add textarea'), '4466 Rue Saint-Denis\n1187 Rue Marie-Anne Est');
+    btn('.hn-dlg-add', /Add them/).click();
+    await until(() => $$('.hn-place').length === 2, 'addresses', 30000);
+    // follow a file, so the watches page has one
+    window.UI_READY = false; location.hash = '#case/HT-MTL-0472';
+    await until(() => window.UI_READY && btn('.hn-part', /Tell me what/), 'case');
+    btn('.hn-part', /Tell me what/).click();
+    await until(() => btn('.hn-part', /You follow/), 'following');
+    window.SEED = { home: '#home', case: '#case/HT-MTL-0470', client: client };
     return window.SEED;
   } catch (e) {
     return { error: String(e && e.message || e) };

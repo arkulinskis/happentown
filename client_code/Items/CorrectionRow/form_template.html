@@ -1,0 +1,9 @@
+<article class="hn-cor">
+  <anvil-component type="Label" name="meta" prop:role='["hn-meta"]'></anvil-component>
+  <a class="hn-ev-title" anvil:name="link"><anvil-component type="Label" name="title" prop:role='["inline"]' bind:text="self.item['title']"></anvil-component></a>
+  <div class="hn-cor-two">
+    <div><span class="hn-soft">Before</span><anvil-component type="Label" name="old" prop:role='["hn-old"]'></anvil-component></div>
+    <div><span class="hn-soft">Now</span><anvil-component type="Label" name="new" prop:role='["hn-new"]'></anvil-component></div>
+  </div>
+  <anvil-component type="Label" name="reason" prop:role='["fine-print"]' bind:text="self.item['reason']"></anvil-component>
+</article>

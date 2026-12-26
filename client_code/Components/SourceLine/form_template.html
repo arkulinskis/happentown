@@ -1,0 +1,25 @@
+---
+custom_component: true
+properties:
+  - name: source
+    type: object
+    default_value: null
+    description: "The evidence from the server (Sources.source_of): sentence, body, page_text, published, paper_id, url"
+    default_binding_prop: true
+  - name: expanded
+    type: boolean
+    default_value: false
+    description: Show the sentence at once (printed pages) instead of behind one press
+toolbox_item:
+  title: Source line
+  group: HappenTown
+help_text: |
+  The sentence, the paper, the page and the link beside a claim. Folded it is one line that opens.
+---
+<div class="hn-src-host">
+  <details class="hn-src" anvil:name="box">
+    <summary><anvil-component type="Label" name="cite" prop:role='["inline"]'></anvil-component></summary>
+    <blockquote class="hn-say" anvil:name="quote"><anvil-component type="Label" name="say" prop:role='["inline"]'></anvil-component></blockquote>
+    <p class="hn-links"><a anvil:name="paper_link">Open the paper</a><a anvil:name="official" target="_blank" rel="noopener">Official page</a></p>
+  </details>
+</div>

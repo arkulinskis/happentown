@@ -48,7 +48,14 @@ class Desk(DeskTemplate):
         self.pc_key_field.visible = False
         self.pc_copy.visible = False
         self._pc()
+        self.mis_panel.add_event_handler("x-changed", self._misreadings)
+        self._misreadings()
         self._papers()
+
+    def _misreadings(self, **event_args):
+        d = state.call_quiet("list_misreadings") or {"items": []}
+        self.mis_panel.items = d["items"]
+        self.mis_note.text = "Compare each one with the paper. Reports about a private person come first." if d["items"] else "None waiting."
 
     def _pc(self):
         st = state.call_quiet("intake_status")
