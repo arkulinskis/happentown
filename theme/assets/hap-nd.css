@@ -41,7 +41,7 @@
 
 /* the docket: a ruled ledger, one line per filing until you open it */
 .anvil-role-notice-list > div, .anvil-role-finding-list > div { gap: 0; }
-.nc.hn-led { display: grid; grid-template-columns: 148px minmax(0, 1fr) auto; gap: 6px 22px; background: none; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; box-shadow: none; padding: 20px 0; }
+.nc.hn-led { display: grid; grid-template-columns: 172px minmax(0, 1fr) auto; gap: 6px 22px; background: none; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; box-shadow: none; padding: 20px 0; }
 .anvil-role-notice-list > div > :first-child .nc.hn-led { border-top: 0; padding-top: 8px; }
 .hn-led-side { display: grid; align-content: start; justify-items: start; gap: 10px; }
 .hn-led .anvil-role-nc-title-text { font-size: 1.36rem; }
@@ -82,7 +82,13 @@
 .anvil-role-hn-when { font-size: .9rem; color: var(--c-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .anvil-role-hn-step-status { display: block; font-size: .88rem; font-weight: 600; color: var(--ht-brass-ink); }
 .hn-fold { border-top: 1px solid var(--c-line); margin-top: 18px; }
-.hn-fold > summary { cursor: pointer; padding: 14px 0; font: 700 1.15rem/1.3 var(--font-display); }
+.hn-fold > summary::-webkit-details-marker { display: none; }
+.hn-fold > summary::before { content: ""; flex: none; width: 8px; height: 8px; border-right: 2px solid var(--ht-brass-ink); border-bottom: 2px solid var(--ht-brass-ink); transform: rotate(-45deg); transition: transform var(--dur-fast) var(--ease-out); }
+.hn-fold[open] > summary::before { transform: rotate(45deg); }
+.hn-fold > summary .anvil-label { margin: 0; padding: 0; }
+/* the quoted sentence runs on without gaps between its three parts */
+.cs-quote .anvil-label, .cs-quote .anvil-label * { padding: 0 !important; margin: 0 !important; }
+.hn-fold > summary { list-style: none; display: flex; align-items: center; gap: 11px; cursor: pointer; padding: 14px 0; font: 700 1.15rem/1.3 var(--font-display); }
 .hn-fold[open] { padding-bottom: 14px; }
 .hn-fold + anvil-dropzone:empty { display: none; }
 .anvil-role-cs-facts > div { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 4px 24px; }
@@ -99,6 +105,7 @@
 .hn-how { counter-increment: hn; position: relative; padding: 0 0 16px 40px; max-width: 74ch; }
 .hn-how::before { content: counter(hn); position: absolute; left: 0; top: -1px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--ht-wood); color: var(--ht-wood-ink); font: 600 .85rem/1 var(--font-body); }
 .anvil-role-hn-how-text { display: block; }
+.hn-how .anvil-label { margin-top: 0; padding-top: 0; }
 .ui a.hn-how-src { display: inline-block; font-size: .88rem; padding: 3px 0; }
 .hn-guide .anvil-role-hn-how-list { margin-top: 16px; }
 .hn-unclear { background: var(--c-warn-soft); padding: 12px 16px; border-radius: var(--radius-sm); max-width: 74ch; }
@@ -111,7 +118,7 @@
 .anvil-role-hn-old { color: var(--c-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
 
 /* boroughs and clients: plain ruled links */
-.hn-cities { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.hn-cities { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: 22px; }
 .ui a.hn-hood { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 0; border-top: 1px solid var(--c-line); color: var(--c-ink); text-decoration: none; font: 700 1.15rem/1.3 var(--font-display); }
 .ui a.hn-hood:hover { color: var(--c-brand); }
 .anvil-role-hn-count { font: 500 .88rem/1.3 var(--font-body); color: var(--c-muted); text-align: right; }
@@ -123,7 +130,7 @@
 .anvil-role-hn-updated { display: block; font-weight: 600; max-width: 72ch; }
 .anvil-role-hn-none { display: block; padding: 26px 0; font: 600 1.25rem/1.4 var(--font-display); max-width: 56ch; }
 .hn-sheet-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; border-top: 1px solid var(--c-line); margin-top: 18px; padding-top: 18px; font-size: .92rem; }
-.hn-qr { margin: 0; text-align: center; font-size: .82rem; max-width: 170px; overflow-wrap: anywhere; }
+.hn-qr { margin: 0; text-align: center; font-size: .82rem; width: 216px; }
 .hn-qr svg { width: 128px; height: 128px; background: #fff; padding: 8px; box-sizing: border-box; }
 
 /* pin mode, time slider, stages */
@@ -140,7 +147,7 @@
 .hn-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f2d58f, #b8913f 60%, #8a6a28); border: 2px solid var(--ht-wood); }
 .hn-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #b8913f; border: 2px solid var(--ht-wood); }
 .mp-key.hn-planned::before { background: var(--c-surface); border: 3px solid var(--ht-brass); box-shadow: none; }
-.mp-key.hn-underway { --ink: var(--ht-seal); } .mp-key.hn-finished { --ink: var(--c-brand); } .mp-key.hn-decided { --ink: var(--ht-wood-2); } .mp-key.hn-refused { --ink: var(--ht-pin); }
+.mp-key.hn-underway { --ink: var(--ht-seal); } .mp-key.hn-finished { --ink: var(--c-brand); } .mp-key.hn-decided { --ink: var(--c-ink); } .mp-key.hn-refused { --ink: var(--ht-pin); }
 .ht-pop-say { font: 500 1rem/1.4 var(--font-display); quotes: "“" "”"; }
 
 /* calendar address */
@@ -162,7 +169,7 @@
 
 /* landing */
 .hn-hero { padding: 40px 0 34px; background: linear-gradient(to bottom, color-mix(in srgb, var(--ht-wood) 9%, transparent), transparent 80%); }
-.hn-hero .ui-wrap { max-width: 1320px; padding-block: 0; display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 36px; align-items: center; }
+.hn-hero .ui-wrap { max-width: 1600px; padding-block: 0; padding-left: max(var(--hn-gut, 32px), calc((100% - 1112px) / 2)); padding-right: max(var(--hn-gut, 32px), calc((100% - 1290px) / 2)); display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 36px; align-items: center; }
 .ui .hn-hero h1 { font: 700 clamp(2.5rem, 4.6vw, 4.2rem)/.98 var(--font-display); letter-spacing: -.02em; margin-bottom: 18px; }
 .hn-hero h1 em { font-style: italic; color: var(--c-brand); }
 .hn-hero .lp-lead { margin-bottom: 24px; }
@@ -193,6 +200,7 @@
   .hn-hero { padding-top: 22px; }
 }
 @media (max-width: 720px) {
+  .hn-hero { --hn-gut: 16px; }
   .nc.hn-led { grid-template-columns: minmax(0, 1fr) auto; }
   .hn-led-side { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; }
   .hn-led-main { grid-column: 1 / -1; grid-row: 2; }
@@ -222,5 +230,13 @@
   .hn-sheet .hn-ev { padding: 9px 0; }
   .hn-sheet .anvil-role-nc-summary { font-size: .92rem; margin-top: 3px; }
   .hn-sheet .hn-say { font-size: .98rem; margin: 3px 0; }
+  /* on paper the official page is printed as its address */
+  .hn-ev .hn-links { display: block !important; } .hn-ev .hn-links a { display: none; }
+  .hn-ev .hn-links a[target="_blank"][href^="http"] { display: inline; color: var(--c-muted); font-size: .8rem; overflow-wrap: anywhere; }
+  .hn-ev .hn-links a[target="_blank"][href^="http"]::after { content: ": " attr(href); }
   .hn-say { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* the clerk's date field follows the dark screen too */
+.anvil-datepicker input, .ck-card .anvil-datepicker .form-control { background: var(--c-surface); color: var(--c-ink); border-color: var(--c-line); min-height: 46px; }
+.hn-page p.hn-soft { max-width: 68ch; }

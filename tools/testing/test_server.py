@@ -11,6 +11,7 @@ import importlib
 import json
 import os
 import pathlib
+import re
 import shutil
 import sys
 import tempfile
@@ -517,6 +518,9 @@ if "legal_server" in M:
 r = anvil.server.ENDPOINTS["/schema-check"](tables="users, findings,no_such_table")
 json.dumps(r)
 assert "email" in r["tables"]["users"] and "title" in r["tables"]["findings"] and r["tables"]["no_such_table"] is None, r
+
+# the unlock's price is written in dollars (Lifetime.py multiplies by 100): 4900 would charge $4,900
+assert 5 <= float(re.search(r"(?m)^PRICE = ([\d.]+)", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "server_code", "lifetime_config.py"), encoding="utf-8").read()).group(1)) <= 200, "PRICE is in dollars"
 
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.

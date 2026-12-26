@@ -27,6 +27,6 @@ class ClientEdit(ClientEditTemplate):
         if not r.get("ok"):
             self.message.text, self.message.visible = r["error"], True
             if r.get("locked"):
-                lifetime.gate("More clients")
+                lifetime.gate("A longer client list")
             return
         self.raise_event("x-close-alert", value=r["client"])

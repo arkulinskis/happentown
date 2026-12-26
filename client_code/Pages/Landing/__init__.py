@@ -10,8 +10,8 @@ YT_HOWTO = "LT17lHQWg3Q"
 # Where each example paper stands on the table model (x, z), its flag's short word, and the buildings the marker can visit.
 SPOTS = {"HT-MTL-0417": (-3.5, -0.42, "Terrace"), "HT-MTL-0401": (-1.5, -0.45, "Terrace"), "HT-MTL-0470": (-1.5, -0.45, "Terrace"),
          "HT-MTL-0472": (0.0, -0.5, "Restaurant"), "HT-MTL-0421": (-0.95, 1.2, "Extension"), "HT-MTL-0422": (2.0, 1.15, "Late hours"),
-         "HT-MTL-0471": (2.75, 0.4, "Gas main"), "HT-MTL-0430": (1.35, -2.75, "Street works"), "HT-MTL-0424": (-4.7, 0.85, "Parking")}
-SPARE = [(-3.5, -0.42), (-1.5, -0.45), (0.0, -0.5), (-0.95, 1.2), (2.0, 1.15), (2.75, 0.4), (1.35, -2.75), (-4.7, 0.85), (4.0, -0.5)]
+         "HT-MTL-0471": (2.75, 0.3, "Gas main"), "HT-MTL-0430": (1.4, -2.5, "Street works"), "HT-MTL-0424": (-4.7, 0.85, "Parking")}
+SPARE = [(-3.5, -0.42), (-1.5, -0.45), (0.0, -0.5), (-0.95, 1.2), (2.0, 1.15), (2.75, 0.3), (1.4, -2.5), (-4.7, 0.85), (4.0, -0.5)]
 PLACES = {"cafe": (-2.75, -1.45), "hotel": (2.95, -1.55), "home": (-0.55, 1.95)}
 RING = 1.95
 TONE = {"granted": "good", "adopted": "good", "refused": "soft", "scheduled": "seal"}

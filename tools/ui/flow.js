@@ -41,12 +41,12 @@
     }
 
     // ---- landing (visitors): the exhibit, the verdicts
-    await page('#landing', () => $('.lp-hero'), 'landing');
-    ok($('.lp-hero a[href="#auth/signup"]'), 'landing: hero with a sign-up link');
+    await page('#landing', () => $('.hn-hero'), 'landing');
+    ok($('.hn-hero a[href="#auth/signup"]'), 'landing: hero with a sign-up link');
     ok($('.ui-header .ui-btn.primary'), 'landing: Get started in the header');
     ok($('.ex .ex-mark') && /Saint-Denis/.test($('.ex-mark').textContent) && $('.ex-stamp'), 'landing: the exhibit (highlighted sentence + stamp)');
     ok($$('.lp-verdict-list .ht-stamp').length === 3, 'landing: three verdict stamps');
-    await until(() => /pages read/.test($('.lp-proof').textContent), 'page counter');
+    await until(() => /pages read/.test($('.hn-hero').textContent), 'page counter');
     ok(true, 'landing: pages-read counter from the record');
 
     // ---- the record, as a visitor

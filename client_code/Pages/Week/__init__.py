@@ -31,7 +31,7 @@ class Week(WeekTemplate):
                     self._load("", "")
                 else:
                     self.watch_box.selected_value = self.d["watch"]["id"]
-                lifetime.gate("Every watch and earlier weeks")
+                lifetime.gate("The weekly view for every watch")
             else:
                 state.toast(d.get("error"), "error")
             return
@@ -56,7 +56,8 @@ class Week(WeekTemplate):
         self.mail_box.checked = d["weekly"]
         self._mail()
         self._flags(w)
-        router.replace("week", w["id"], d["end"])
+        if watch or end:
+            router.replace("week", w["id"], d["end"])
 
     def _mail(self):
         self.mail_line.text = "" if self.d["mail_on"] else "The weekly mail hasn't started. Nothing is sent yet; your yes is kept with its date."
@@ -83,7 +84,7 @@ class Week(WeekTemplate):
 
     @handle("prev_button", "click")
     def prev_button_click(self, **event_args):
-        if lifetime.gate("Earlier weeks"):
+        if lifetime.gate("The view of earlier weeks"):
             self._load(self.d["watch"]["id"], self.d["prev"])
 
     @handle("next_button", "click")

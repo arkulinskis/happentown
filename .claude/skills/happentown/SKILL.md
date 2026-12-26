@@ -148,6 +148,17 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   (`python -I APP_MAKER/tools/loaders.py apply happentown <preset>`), `LEGAL_THEME` in startup.py.
 - **Icon:** edit theme/assets/icon.svg, `python -I tools/make_icons.py`, then `python tools/assets.py`.
 
+## New Dawn parts (2026-12-26)
+
+- Never state more than the paper says: `Sources.source()` finds the sentence with a date and answers honestly when it isn't quoted;
+  a missing outcome is "No decision found yet"; file-number matches are certain, address matches "may be the same file" (`Follow.py`).
+- `Street.py` never uses demo papers. Private persons are filtered in one place: every public page, export and print starts from the record's own filter.
+- `lifetime_config.PRICE` is in DOLLARS. Record, sources, deadlines, steps, corrections, following: never locked.
+- The weekly mail never starts by itself (`Weekly.weekly_mail_switch`, needs a sender's postal address; consent text and date per person).
+- `#week` and `#clients` only change their own address when the visitor picks another watch or week.
+- 3D: `theme/assets/hap-nd.js` (`HapTable`, on `ND.stage`); `BlockTable` wraps it. New CSS prefix `hn-` in `hap-nd.css`, print rules at its end.
+- A custom component has no working `visible`: add it to a LinearPanel when needed (see `WatchEdit.pin_slot`).
+
 ## Gotchas
 
 - The validator types dict values strictly: demo_content lists are annotated `: list`; start Form attributes as `{}`

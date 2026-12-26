@@ -46,7 +46,7 @@ class Clients(ClientsTemplate):
     @handle("new_button", "click")
     def new_button_click(self, **event_args):
         if len(self.d["clients"]) >= self.d["max"] and not self.d["unlocked"]:
-            lifetime.gate("More clients")
+            lifetime.gate("A longer client list")
             return
         from ...Dialogs.ClientEdit import ClientEdit
         c = alert(ClientEdit(), buttons=[], role="app-dialog")

@@ -101,7 +101,7 @@ class StreetPage(StreetPageTemplate):
 
     @handle("many_button", "click")
     def many_button_click(self, **event_args):
-        if not lifetime.gate("Street pages for many addresses at once"):
+        if not lifetime.gate("Making many street pages at once"):
             return
         from ...Dialogs.ManyAddresses import ManyAddresses
         text = alert(ManyAddresses(), buttons=[], role="app-dialog", large=True)

@@ -25,7 +25,7 @@
     log.push((w > vw + 1 ? 'WIDE ' : 'ok   ') + hash + ' (' + w + ')');
   }
   try {
-    for (const h of ['#landing', '#auth', '#auth/signup', '#record', '#record/rix/papers', '#map', '#calendar']) await check(h);
+    for (const h of ['#landing', '#auth', '#auth/signup', '#record', '#record/rix/papers', '#map', '#calendar', '#street', '#hood', '#hood/mtl/le-plateau-mont-royal', '#steps', '#corrections']) await check(h);
     location.hash = '#record'; await until(() => window.UI_READY && $('.fr .fr-title'), 'record');
     await check($('.fr .fr-title').getAttribute('href'), () => $('.cs-quote'));
     location.hash = '#record/all/papers'; await until(() => window.UI_READY && $('.pr .pr-title'), 'papers');
@@ -42,7 +42,7 @@
     $('.anvil-role-sample-btn button').click();
     await until(() => $$('.nc').length, 'notices', 30000);
     const mine = $('.nc .nc-title').getAttribute('href');
-    for (const h of ['#home', '#watches', '#map', '#calendar/all/mine', '#profile']) await check(h);
+    for (const h of ['#home', '#watches', '#week', '#clients', '#map', '#calendar/all/mine', '#profile']) await check(h);
     await check(mine, () => $('.cs-why'));
     log.push(bad.length ? 'PROBLEMS: ' + bad.join(' | ') : 'PASSED');
     return { ok: !bad.length, log: log };

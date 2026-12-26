@@ -3,6 +3,7 @@ from anvil import *
 
 from ._anvil_designer import WatchEditTemplate
 from ... import ht, state
+from ...Components.PinBox import PinBox
 
 
 class WatchEdit(WatchEditTemplate):
@@ -33,7 +34,7 @@ class WatchEdit(WatchEditTemplate):
         state.set_control_attr(self.address_box, "autocomplete", "street-address")
         chosen = self.w.get("topics") or self.roles[self.role_box.selected_value]["topics"]
         self.topics_panel.items = [{"key": t["key"], "label": t["label"], "on": t["key"] in chosen} for t in m["topics"]]
-        self.pin.add_event_handler("picked", self._picked)
+        self.pin = None
         self._show_city()
 
     @handle("pin_button", "click")
@@ -47,8 +48,15 @@ class WatchEdit(WatchEditTemplate):
             r = anvil.server.call("locate", self.city, self.address_box.text or "")
             self.place = r["place"] if r.get("ok") else None
         lat, lng = (self.place["lat"], self.place["lng"]) if self.place else ht.CENTRE[self.city]
-        self.pin.visible = True
+        if self.pin is None:
+            self.pin = PinBox()
+            self.pin.add_event_handler("picked", self._picked)
+            self.pin_slot.add_component(self.pin)
         self.pin.start(lat, lng, 17 if self.place else 13)
+
+    def _no_pin(self):
+        self.pin_slot.clear()
+        self.pin = None
 
     def _picked(self, lat, lng, **event_args):
         self.place = {"lat": lat, "lng": lng, "borough": (self.place or {}).get("borough", ""), "name": self.address_box.text or ""}
@@ -66,7 +74,7 @@ class WatchEdit(WatchEditTemplate):
     def c_mtl_click(self, **event_args):
         if self.city != "mtl":
             self.city, self.place = "mtl", None
-            self.pin.visible = False
+            self._no_pin()
             self.found.text = ""
         self._show_city()
 
@@ -74,7 +82,7 @@ class WatchEdit(WatchEditTemplate):
     def c_rix_click(self, **event_args):
         if self.city != "rix":
             self.city, self.place = "rix", None
-            self.pin.visible = False
+            self._no_pin()
             self.found.text = ""
         self._show_city()
 
@@ -102,7 +110,7 @@ class WatchEdit(WatchEditTemplate):
             self._say("%s Or put the pin on the building." % r.get("error"))
             return
         self.place = r["place"]
-        if self.pin.visible:
+        if self.pin is not None:
             self.pin.start(self.place["lat"], self.place["lng"], 17)
         self.found.text = "Found: %s, %s" % (self.place["name"], self.place["borough"] or ht.city_label(self.city))
 

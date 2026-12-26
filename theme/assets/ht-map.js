@@ -35,7 +35,7 @@
   };
 
   var COLORS = { affects: '--ht-seal', look: '--c-warn', record: '--c-brand', '': '--ht-pin' };
-  var STAGES = { planned: '--ht-brass', underway: '--ht-seal', finished: '--c-brand', decided: '--ht-wood-2', refused: '--ht-pin' };
+  var STAGES = { planned: '--ht-brass', underway: '--ht-seal', finished: '--c-brand', decided: '--c-ink', refused: '--ht-pin' };
   var OPEN = { requested: 1, proposed: 1, under_review: 1 };
 
   /* What a finding is on one day. "" = its paper wasn't out yet, or a newer paper of the same file has taken its place.

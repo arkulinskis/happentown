@@ -38,6 +38,23 @@ RepeatingPanels). The look is a courtroom: walnut bench, brass rail, ivory court
   Coming up (next hearings), This week in the record.
 - On a case: **why it reaches you** (distance, circle, topic, role hint), a private note, Save to binder.
 
+**Source, follow-up and steps (public)**
+- **The sentence beside every claim** (`Sources.py`, `SourceLine`): each summary, date and status opens its quoted sentence, page and
+  paper. When the date isn't in the quoted passage the line says so.
+- **What happened next** on a case: papers joined by a printed file number are certain, by the same address "may be the same file".
+  No later paper = "No decision found yet". Members follow a file (`Follow.py`); the docket says what happened.
+- **How to object or support** (`#steps`, `HowTo.py`): steps per kind of file and city, each with its official page and what is unclear.
+- **Report a misreading** on a case: one press, no identity stored; the clerk answers at the desk; corrections are public (`#corrections`).
+- **Filed on your street** (`#street`): one printed page around an address with a QR code. Real papers only, never demo ones.
+- **Borough pages** (`#hood`, public HTML at `/week/<city>/<borough>[/<last day>]`): seven days, made when opened.
+- **The map's date slider**: every file's stage on a day. Only printed days count as works under way.
+
+**Weekly view and clients (members; the $49 one-time unlock widens them)**
+- **Seven days around your address** (`#week`, `Weekly.py`): terraces, roadworks, liquor, possible newcomers. Free: this week for the
+  first watch. A yes to the weekly mail is stored with its date and wording; nothing is sent until an admin switches it on.
+- **Clients** (`#clients`, `ClientBook.py`): lists of addresses with a printed report and a CSV. Free: 1 client, 3 addresses.
+- **Private calendar address** (`CalendarFeed.py`) and .ics with your own dates. **Put the pin on the building** for exact distances.
+
 **Admin**
 - **The clerk's desk** (`#desk`): enter a paper (city, kind, body, title, English title, date, pages, source, text).
   The reader drafts findings: rules always (agenda items split, topic by FR/EN/LV keywords, street from the gazetteer,
@@ -48,7 +65,7 @@ RepeatingPanels). The look is a courtroom: walnut bench, brass rail, ivory court
   key made at the desk). Details: `tools/morning/README.md`.
 - Admin page: overview (papers, findings, watches), feedback, users, demo data, Lifetime / Item sales / Paid plans kits.
 
-**Demo:** 10 fictional papers (6 Montréal in French, 4 Riga in Latvian) on real streets, 40 findings, 62 streets in
+**Demo:** 15 fictional papers on real streets, 50 findings, 62 streets in
 the gazetteer, 6 example watches. Every demo paper title says it is a fictional example; findings carry a Demo tag.
 Dates are relative, and the demo reloads weekly so hearings stay in the future (people's read/saved/notes are kept).
 
@@ -61,7 +78,7 @@ Dates are relative, and the demo reloads weekly so hearings stay in the future (
    the Claude reader at the clerk's desk (without it the rules reader works alone). Run it, sign in with **Continue
    with Google** using that email (it becomes the admin), then **Publish**.
 5. Admin status report (users, rows, errors): `/_/api/admin/status` while signed in as an admin.
-6. Lifetime access ($34, optional): everything stays free until you add the App Secret `stripe_secret_key`.
+6. Lifetime access ($49 once, `lifetime_config.PRICE` is in dollars; optional): everything stays free until you add the App Secret `stripe_secret_key`.
    Steps: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`.
 
 <!-- libraries:start -->

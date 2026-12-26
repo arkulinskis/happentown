@@ -38,6 +38,6 @@ class AddAddresses(AddAddressesTemplate):
         if not r.get("ok"):
             self.message.text, self.message.visible = r["error"], True
             if r.get("locked"):
-                lifetime.gate("More addresses for each client")
+                lifetime.gate("A longer address list for each client")
             return
         self.raise_event("x-close-alert", value=r)

@@ -56,7 +56,7 @@ class Watches(WatchesTemplate):
     @handle("new_button", "click")
     def new_button_click(self, **event_args):
         if len(self.d["watches"]) >= self.d["max"]:
-            if self.d["max"] > self.d["free_max"] or lifetime.gate("More than %d watches" % self.d["free_max"]):
+            if self.d["max"] > self.d["free_max"] or lifetime.gate("Room for more than %d watches" % self.d["free_max"]):
                 state.toast("You have all %d watches. Remove one first." % self.d["max"], "error")
             return
         from ...Dialogs.WatchEdit import WatchEdit
