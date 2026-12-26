@@ -375,6 +375,21 @@ ok(call("correct_finding", x["ref"], {"summary": "Twelve seats."}, "A name was p
 cs = ok(call("get_case", x["ref"]))["corrections"]
 assert len(cs) == 2 and all(k["hidden"] and not k["old"] for k in cs) and call("list_misreadings")["open"] == 0, cs
 
+# a private name leaves the passage, the paper and earlier corrections; the public only sees that it happened
+assert len(call("get_case", x["ref"])["corrections"]) == 2
+xrow = T.findings.get(ref=x["ref"])
+was_excerpt, was_hit = xrow["excerpt"], xrow["hit"]
+xrow["excerpt"] = "Demande de Jeanne  Exemple. " + (was_excerpt or "")
+xrow["paper"]["text"] = "JEANNE EXEMPLE demande " + (xrow["paper"]["text"] or "")
+bad(call("remove_name", x["ref"], "Somebody Else"), "a name that isn't there")
+bad(call("remove_name", x["ref"], "12"))
+ok(call("remove_name", x["ref"], "Jeanne Exemple", "Asked by Jeanne Exemple"))
+cj = json.dumps([call("get_case", x["ref"]), call("get_corrections"), xrow["paper"]["text"], xrow["search"]], default=str).lower()
+assert "jeanne" not in cj and "name removed" in cj, cj[:400]
+as_user(ana)
+assert denied("remove_name", x["ref"], "Jeanne Exemple")
+as_user(admin)
+
 # follow a file: something new shows once
 as_user(ana)
 n0 = len(call("get_docket")["news"])
@@ -502,6 +517,14 @@ as_user(admin)
 assert call("intake_status")["papers"] == 2
 key2 = ok(call("intake_key_create"))["key"]
 assert post(door, key1)[0] == 401 and post(door, key2)[0] == 200, "a new key replaces the old one"
+# the clerk's corrections survive the same paper being sent again
+f0 = fs["Offices replace four homes"]
+ok(call("correct_finding", f0["ref"], {"title": "Offices would replace four homes"}))
+assert post(door, key2)[1]["findings"] == 0 and p["findings_count"] == 3, "a corrected title isn't a new finding"
+f0["excerpt"] = "Jeanne Exemple demande"
+ok(call("remove_name", f0["ref"], "Jeanne Exemple"))
+back = dict(door, findings=[dict(door["findings"][0], title="Jeanne Exemple asks", excerpt="Jeanne Exemple demande")], paper=dict(door["paper"], text="Jeanne Exemple"))
+assert post(back, key2)[1]["findings"] == 0 and "Jeanne" not in p["text"], "a removed name stays out"
 ok(call("intake_key_remove"))
 assert post(door, key2)[0] == 401
 assert M["Gazette"].base_borough("Le Plateau-Mont-Royal (Mile End)") == "Le Plateau-Mont-Royal"

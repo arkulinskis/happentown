@@ -362,6 +362,8 @@ def weekly_mail_send():
         u = r["user"]
         if u is None or u["enabled"] is False or not u["email"] or (r["weekly_sent"] or "") > C.iso(today - dt.timedelta(days=6)):
             continue
+        if not my_watches(u):  # nothing to tell somebody without a watch
+            continue
         if sent + failed >= 40:
             break
         subject, text = mail_for(u, r, today)

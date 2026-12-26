@@ -97,6 +97,13 @@ def receive(data):
                                       source_url=m["source_url"], lang=m["lang"], text="", reader="claude",
                                       findings_count=0, created=C.now(), key=key, is_demo=False)
     here = {f["title"]: f for f in app_tables.findings.search(paper=p)}
+    for f in list(here.values()):  # the clerk may have changed a title: the same finding sent again isn't a new one
+        for c in app_tables.corrections.search(ref=f["ref"]):
+            if c["hidden"]:  # a private name was taken out: sending the paper again must not bring it back
+                return 200, C.ok(findings=0, notices=0)
+            if c["field"] == "title":
+                here.setdefault(c["old"], f)
+    count = len({f["ref"] for f in here.values()})
     added = notices = 0
     for d in found:
         old = here.get(C.text(d["title"], 160))
@@ -108,7 +115,7 @@ def receive(data):
         notices += Docket.match_finding(old)  # also for a finding whose upload was cut off before its notices
     passages = [x for x in (p["text"] or "").split("\n\n") if x]
     passages += [x for x in C.text(meta.get("text"), 100000, multiline=True).split("\n\n") if x and x not in passages]
-    p.update(findings_count=len(here), text="\n\n".join(passages)[:200000])
+    p.update(findings_count=count + added, text="\n\n".join(passages)[:200000])
     saved = C.get_setting("intake_key") or {}
     C.set_setting("intake_key", dict(saved, last=C.iso(C.now()), papers=int(saved.get("papers") or 0) + int(first)))
     return 200, C.ok(findings=added, notices=notices)

@@ -6,6 +6,7 @@ When the old wording named a private person it is not kept or shown: only the fa
 Reports and corrections use the finding's ref, so they survive a reload of the demo.
 """
 import datetime as dt
+import re
 from typing import Any
 
 import anvil.server
@@ -51,7 +52,7 @@ def add_report_detail(report_id, detail):
 
 
 def correction_dict(c):
-    return {"ref": c["ref"], "field": FIELDS.get(c["field"], (c["field"], 0))[0], "old": c["old"] or "", "new": c["new"] or "",
+    return {"ref": c["ref"], "field": FIELDS.get(c["field"], ("A private person's name", 0))[0], "old": c["old"] or "", "new": c["new"] or "",
             "hidden": bool(c["hidden"]), "reason": c["reason"] or "", "date": C.iso(c["created"].date()) if c["created"] else "",
             "title": c["title"] or "", "demo": bool(c["is_demo"])}
 
@@ -160,3 +161,57 @@ def correct_finding(ref, changes, reason="", hide_old=False, report_id=None):
             r.update(status="fixed", note=C.text(reason, 300))
     Docket.rematch_finding(f)
     return C.ok(changed=len(todo))
+
+
+NAME_GONE = "[name removed]"
+
+
+@anvil.server.callable(require_user=True)
+@tables.in_transaction
+def remove_name(ref, name, reason="", report_id=None):
+    """Take a private person's name out of the whole paper: every finding of it, the quoted passages, the paper's text and old corrections.
+    The public sees that a name was taken out, never which one."""
+    C.require_admin()
+    from . import Record as R
+    f = R.find_case(ref)
+    if f is None:
+        return C.fail("That case isn't in the record any more.")
+    name = C.text(name, 80)
+    if len(name) < 4 or not re.search(r"[^\W\d_]{2}", name):
+        return C.fail("Type the name as the paper prints it.")
+    find = re.compile(r"(?<!\w)%s(?!\w)" % r"\s+".join(re.escape(w) for w in name.split()), re.IGNORECASE)
+    n = 0
+
+    def clean(row, cols):
+        nonlocal n
+        new = {}
+        for k in cols:
+            if isinstance(row[k], str):
+                text, hits = find.subn(NAME_GONE, row[k])
+                if hits:
+                    new[k], n = text, n + hits
+        if new:
+            row.update(**new)
+        return bool(new)
+    paper = f["paper"]
+    clean(paper, ("title", "title_en", "text"))
+    for o in app_tables.findings.search(paper=paper):
+        changed = clean(o, ("title", "summary", "excerpt", "hit", "action", "contact", "address"))
+        facts = [[find.sub(NAME_GONE, str(a)), find.sub(NAME_GONE, str(b))] for a, b in (o["facts"] or [])]
+        if facts != [[str(a), str(b)] for a, b in (o["facts"] or [])]:
+            o["facts"], changed, n = facts, True, n + 1
+        if changed:
+            o["search"] = R.search_text(o)
+        for c in app_tables.corrections.search(ref=o["ref"]):
+            clean(c, ("title", "old", "new", "reason"))
+        for r in app_tables.misreadings.search(ref=o["ref"]):
+            clean(r, ("detail", "note"))
+    if not n:
+        return C.fail("That name isn't in this paper or its cases. Type it as the paper prints it.")
+    app_tables.corrections.add_row(ref=f["ref"], title=f["title"], field="name", old="", new="A name was taken out of the passage and the paper.",
+                                   hidden=True, reason=find.sub(NAME_GONE, C.text(reason, 300)), created=C.now(), is_demo=bool(f["is_demo"]))
+    if report_id:
+        r = C.row_by_id(app_tables.misreadings, report_id)
+        if r is not None:
+            r.update(status="fixed", note="A name was taken out.")
+    return C.ok(removed=n)

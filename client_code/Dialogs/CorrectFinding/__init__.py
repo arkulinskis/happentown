@@ -35,7 +35,16 @@ class CorrectFinding(CorrectFindingTemplate):
         now = {k: (box.text or "") for k, box in self.fields.items()}
         now.update(status=self.f_status.selected_value, topic=self.f_topic.selected_value)
         changes = {k: v for k, v in now.items() if v != self.was[k]}
-        r = anvil.server.call("correct_finding", self.ref, changes, self.reason_box.text or "", bool(self.hide_box.checked), self.report_id)
+        name = (self.name_box.text or "").strip()
+        if name:
+            r = anvil.server.call("remove_name", self.ref, name, self.reason_box.text or "", self.report_id)
+            if not r.get("ok") or not changes:
+                self._done(r)
+                return
+            self.name_box.text = ""
+        self._done(anvil.server.call("correct_finding", self.ref, changes, self.reason_box.text or "", bool(self.hide_box.checked), self.report_id))
+
+    def _done(self, r):
         if not r.get("ok"):
             self.message.text, self.message.visible = r["error"], True
             return
