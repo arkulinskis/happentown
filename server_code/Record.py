@@ -12,6 +12,7 @@ from anvil.tables import app_tables
 
 from . import common as C
 from . import Gazette as G
+from . import Sources as S
 from . import DemoData
 
 
@@ -51,6 +52,13 @@ def hearing_text(d):
     return "Hearing in %d days" % n
 
 
+def find_case(case_id):
+    """A finding by its row id or by its reference (HT-MTL-0417). References are what we print: they survive a demo reload."""
+    if isinstance(case_id, str) and re.match(r"^HT-[A-Z]{3}-\d{1,8}$", case_id):
+        return app_tables.findings.get(ref=case_id)
+    return C.row_by_id(app_tables.findings, case_id)
+
+
 def paper_brief(p):
     if p is None:
         return None
@@ -73,7 +81,7 @@ def finding_brief(f):
             "lat": f["lat"], "lng": f["lng"], "published": C.iso(f["published"]),
             "deadline": C.iso(d), "deadline_text": deadline_text(d), "deadline_days": days_until(d),
             "hearing": C.iso(h), "hearing_text": hearing_text(h), "hearing_days": days_until(h),
-            "demo": bool(f["is_demo"])}
+            "demo": bool(f["is_demo"]), "source": S.source_of(f, f["paper"])}
 
 
 def finding_full(f):
@@ -81,7 +89,9 @@ def finding_full(f):
     facts = f["facts"] or []
     out.update({"excerpt": f["excerpt"] or "", "hit": f["hit"] or "", "page": int(f["page"] or 0),
                 "facts": [{"label": str(a), "value": str(b)} for a, b in facts if a],
-                "action": f["action"] or "", "contact": f["contact"] or "", "paper": paper_brief(f["paper"])})
+                "deadline_line": S.date_sentence(f, f["deadline"], f["paper"]) if f["deadline"] else "",
+                "hearing_line": S.date_sentence(f, f["hearing"], f["paper"]) if f["hearing"] else "",
+                "numbers": S.file_numbers(f), "action": f["action"] or "", "contact": f["contact"] or "", "paper": paper_brief(f["paper"])})
     ex, hit = out["excerpt"], out["hit"]
     i = ex.find(hit) if hit else -1
     out["ex_before"], out["ex_hit"], out["ex_after"] = (ex[:i], hit, ex[i + len(hit):]) if i >= 0 else (ex, "", "")
@@ -156,7 +166,7 @@ def _mine(f):
 @anvil.server.callable
 def get_case(finding_id):
     """One finding in full: the record excerpt, exhibits, what you can do, nearby findings, and (signed in) your notice."""
-    f = C.row_by_id(app_tables.findings, finding_id)
+    f = find_case(finding_id)
     if f is None:
         return C.fail("That case isn't in the record any more.")
     me = C.me()
@@ -166,7 +176,8 @@ def get_case(finding_id):
         if n is not None and n["user"] == me:
             n["read"] = True
     near = []
-    for o in app_tables.findings.search(city=f["city"]):
+    rows = list(app_tables.findings.search(city=f["city"]))
+    for o in rows:
         if o == f:
             continue
         d = G.distance_m(f["lat"], f["lng"], o["lat"], o["lng"])
@@ -178,7 +189,9 @@ def get_case(finding_id):
     near.sort(key=lambda x: x["_d"])
     for b in near:
         b.pop("_d", None)
-    return C.ok(case=finding_full(f), mine=mine, near=near[:5])
+    from . import Follow, HowTo, Misreadings
+    return C.ok(case=finding_full(f), mine=mine, near=near[:5], trail=Follow.trail(f, rows), following=Follow.is_following(me, f["ref"]),
+                corrections=Misreadings.for_ref(f["ref"]), howto=HowTo.for_finding(f))
 
 
 @anvil.server.callable
@@ -217,12 +230,15 @@ def get_map(city="mtl"):
     for f in app_tables.findings.search(city=city):
         if f["lat"] is None:
             continue
+        starts, ends, line = S.work_dates(f)
         pins.append({"id": f.get_id(), "lat": f["lat"], "lng": f["lng"], "title": f["title"], "ref": f["ref"],
                      "address": f["address"] or "", "topic": f["topic"], "topic_label": G.TOPIC_LABEL.get(f["topic"], ""),
-                     "level": levels.get(f.get_id(), "")})
+                     "level": levels.get(f.get_id(), ""), "filed": C.iso(f["published"]), "status": f["status"] or "",
+                     "status_label": G.STATUS_LABEL.get(f["status"], ""), "starts": C.iso(starts), "ends": C.iso(ends),
+                     "dates_line": line, "numbers": S.file_numbers(f), "demo": bool(f["is_demo"]), "source": S.source_of(f, f["paper"])})
     lat, lng = G.CITY_CENTRE[city]
     return {"city": city, "center": [lat, lng], "pins": pins, "watches": watches,
-            "signed_in": me is not None}
+            "signed_in": me is not None, "today": C.iso(today())}
 
 
 @anvil.server.callable
@@ -251,7 +267,8 @@ def get_hearings(city="", mine=False, days=120):
                            "date": C.iso(d), "days": (d - start).days, "finding_id": b["id"], "ref": b["ref"],
                            "title": b["title"], "address": b["address"], "city_label": b["city_label"],
                            "topic_label": b["topic_label"], "body": f["paper"]["body"] if f["paper"] else "",
-                           "contact": f["contact"] or "", "key": "%s-%s" % (kind, b["id"])})
+                           "contact": f["contact"] or "", "key": "%s-%s" % (kind, b["id"]), "demo": b["demo"], "source": b["source"],
+                           "line": S.date_sentence(f, d, f["paper"])})
     events.sort(key=lambda e: (e["date"], e["kind"]))
     return {"events": events[:200], "signed_in": me is not None}
 
@@ -260,30 +277,60 @@ def _ics_escape(s):
     return (s or "").replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
 
+def _fold_line(line):
+    """Calendar files allow 75 bytes a line; longer ones continue after a line break and a space."""
+    out, cur = [], ""
+    for ch in line:
+        if len((cur + ch).encode("utf-8")) > (74 if out else 75):
+            out.append(cur)
+            cur = ""
+        cur += ch
+    out.append(cur)
+    return "\r\n ".join(out)
+
+
+def ics_of(findings, name="HappenTown"):
+    """(calendar text, how many dates): the comment deadlines and hearings of these findings as all-day events. Each event
+    carries its source: sentence, paper, page and link. Used by one case, by your watches' file and by the subscription."""
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//HappenTown//Record//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+             "X-WR-CALNAME:" + _ics_escape(name)]
+    stamp = C.now().strftime("%Y%m%dT%H%M%SZ")
+    n = 0
+    for f in findings:
+        p = f["paper"]
+        src = S.source_of(f, p)
+        for kind, d in (("Comments close", f["deadline"]), ("Hearing", f["hearing"])):
+            if d is None:
+                continue
+            n += 1
+            said = S.date_sentence(f, d, p)
+            about = [f["ref"] or "", f["address"] or "", f["action"] or "",
+                     "Who to write to: %s" % f["contact"] if f["contact"] else "",
+                     "The paper says: %s" % (said or src["sentence"]),
+                     "" if said else "The sentence with this date isn't in the quoted passage: check the paper.",
+                     "Source: %s, %s, %s" % (src["body"], src["paper"], src["page_text"]), src["url"],
+                     "HappenTown reads the papers; the official paper decides. Check the date there."]
+            demo = "[Fictional example] " if f["is_demo"] else ""
+            lines += ["BEGIN:VEVENT", "UID:%s-%s@happentown" % (f["ref"], "deadline" if kind == "Comments close" else "hearing"),
+                      "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + d.strftime("%Y%m%d"),
+                      "DTEND;VALUE=DATE:" + (d + dt.timedelta(days=1)).strftime("%Y%m%d"),
+                      "SUMMARY:" + _ics_escape("%s%s: %s" % (demo, kind, f["title"])),
+                      "DESCRIPTION:" + _ics_escape("\n".join(x for x in about if x)),
+                      "LOCATION:" + _ics_escape(f["address"] or ""), "TRANSP:TRANSPARENT", "END:VEVENT"]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(_fold_line(x) for x in lines) + "\r\n", n
+
+
 @anvil.server.callable
 def case_ics(finding_id):
     """An .ics calendar file (text) with the case's hearing and comment deadline as all-day events."""
-    f = C.row_by_id(app_tables.findings, finding_id)
+    f = find_case(finding_id)
     if f is None:
         return C.fail("That case isn't in the record any more.")
-    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//HappenTown//Record//EN", "CALSCALE:GREGORIAN"]
-    stamp = C.now().strftime("%Y%m%dT%H%M%SZ")
-    n = 0
-    for kind, d in (("Comments close", f["deadline"]), ("Hearing", f["hearing"])):
-        if d is None:
-            continue
-        n += 1
-        lines += ["BEGIN:VEVENT", "UID:%s-%d@happentown" % (re.sub(r"\W", "", f.get_id()), n), "DTSTAMP:" + stamp,
-                  "DTSTART;VALUE=DATE:" + d.strftime("%Y%m%d"),
-                  "DTEND;VALUE=DATE:" + (d + dt.timedelta(days=1)).strftime("%Y%m%d"),
-                  "SUMMARY:" + _ics_escape("%s: %s" % (kind, f["title"])),
-                  "DESCRIPTION:" + _ics_escape("%s\n%s\n%s\nWho to write to: %s" % (
-                      f["ref"], f["address"] or "", f["action"] or "", f["contact"] or "")),
-                  "LOCATION:" + _ics_escape(f["address"] or ""), "END:VEVENT"]
+    text, n = ics_of([f])
     if not n:
         return C.fail("This case has no hearing or deadline to add.")
-    lines.append("END:VCALENDAR")
-    return C.ok(ics="\r\n".join(lines) + "\r\n", filename="%s.ics" % (f["ref"] or "case"))
+    return C.ok(ics=text, filename="%s.ics" % (f["ref"] or "case"))
 
 
 LETTERS = {
@@ -300,6 +347,13 @@ LETTERS = {
            "{position}\n\nMani argumenti:\n- \n- \n\nLūdzu pievienot manus komentārus lietai līdz termiņam{deadline} "
            "un informēt mani par pieņemto lēmumu.\n\nAr cieņu,\n{name}\n{watch}"),
 }
+SOURCE_LINE = {
+    "en": "Source: {paper}, p. {page}: \"{sentence}\" {url}\nHappenTown reference: {ref}",
+    "fr": "Source : {paper}, p. {page} : « {sentence} » {url}\nRéférence HappenTown : {ref}",
+    "lv": "Avots: {paper}, {page}. lpp.: \"{sentence}\" {url}\nHappenTown atsauce: {ref}",
+}
+DEMO_LINE = {"en": "FICTIONAL EXAMPLE. Do not send: this file does not exist.", "fr": "EXEMPLE FICTIF. Ne pas envoyer : ce dossier n'existe pas.",
+             "lv": "IZDOMĀTS PIEMĒRS. Nesūtīt: šādas lietas nav."}
 POSITIONS = {
     "en": {"object": "I object to this request.", "support": "I support this request.",
            "question": "I would like more information before a decision is taken."},
@@ -313,7 +367,7 @@ POSITIONS = {
 @anvil.server.callable
 def draft_letter(finding_id, lang="en", position="object"):
     """A letter to the clerk about a case, in English, French (Montréal) or Latvian (Riga), ready to edit and copy."""
-    f = C.row_by_id(app_tables.findings, finding_id)
+    f = find_case(finding_id)
     if f is None:
         return C.fail("That case isn't in the record any more.")
     lang = lang if lang in LETTERS else "en"
@@ -327,9 +381,15 @@ def draft_letter(finding_id, lang="en", position="object"):
                 watch = n["watch"]["address"] or ""
                 break
     d = f["deadline"]
+    numbers = S.file_numbers(f)  # the city's own number when the paper prints one; our reference means nothing to a clerk
     text = LETTERS[lang].format(
-        contact=f["contact"] or "", ref=f["ref"] or "", title=f["title"] or "", address=f["address"] or "",
+        contact=f["contact"] or "", ref=numbers[0] if numbers else (p["title"] if p else ""), title=f["title"] or "", address=f["address"] or "",
         body=p["body"] if p else "", published=C.iso(p["published"]) if p else "",
         position=POSITIONS[lang][position], deadline=(" (%s)" % C.iso(d)) if d else "",
-        name=C.name_of(me) if me is not None else "", watch=watch)
+        name=C.typed_name(me), watch=watch)
+    src = S.source_of(f, p)
+    text += "\n\n" + SOURCE_LINE[lang].format(
+        ref=f["ref"], paper=src["paper"], page=src["page"], sentence=src["sentence"], url=src["url"]).rstrip()
+    if f["is_demo"]:
+        text = "[%s]\n\n%s" % (DEMO_LINE[lang], text)
     return C.ok(text=text, lang=lang)

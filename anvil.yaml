@@ -16,6 +16,141 @@ db_schema:
     indexes: []
     server: full
     title: App settings
+  clients:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: name
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: note
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: radius
+      type: number
+    - admin_ui:
+        order: 4
+        width: 200
+      name: created
+      type: datetime
+    indexes: []
+    server: full
+    title: Clients
+  client_places:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: client
+      target: clients
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: label
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: city
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: address
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: lat
+      type: number
+    - admin_ui:
+        order: 5
+        width: 200
+      name: lng
+      type: number
+    - admin_ui:
+        order: 6
+        width: 200
+      name: borough
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: exact
+      type: bool
+    - admin_ui:
+        order: 8
+        width: 200
+      name: created
+      type: datetime
+    indexes: []
+    server: full
+    title: Client places
+  corrections:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: ref
+      type: string
+    - admin_ui:
+        order: 1
+        width: 200
+      name: title
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: field
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: old
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: new
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: hidden
+      type: bool
+    - admin_ui:
+        order: 6
+        width: 200
+      name: reason
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 8
+        width: 200
+      name: is_demo
+      type: bool
+    indexes: []
+    server: full
+    title: Corrections
   error_log:
     client: none
     columns:
@@ -237,6 +372,38 @@ db_schema:
     indexes: []
     server: full
     title: Findings (what the reader found)
+  follows:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: city
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: ref
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 4
+        width: 200
+      name: seen
+      type: simpleObject
+    indexes: []
+    server: full
+    title: Follows
   item_purchases:
     client: none
     columns:
@@ -366,6 +533,89 @@ db_schema:
     indexes: []
     server: full
     title: Lifetime purchases
+  member_prefs:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: feed_key
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: weekly
+      type: bool
+    - admin_ui:
+        order: 3
+        width: 200
+      name: weekly_text
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: weekly_at
+      type: datetime
+    - admin_ui:
+        order: 5
+        width: 200
+      name: weekly_key
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: weekly_sent
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: created
+      type: datetime
+    indexes: []
+    server: full
+    title: Member prefs
+  misreadings:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: ref
+      type: string
+    - admin_ui:
+        order: 1
+        width: 200
+      name: what
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: detail
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 5
+        width: 200
+      name: note
+      type: string
+    indexes: []
+    server: full
+    title: Misreadings
   notices:
     client: none
     columns:

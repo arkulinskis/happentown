@@ -52,6 +52,20 @@ def match_finding(f):
     return count
 
 
+def rematch_finding(f):
+    """Judge one changed finding again for everybody; read / saved / notes stay."""
+    keep = {}
+    for n in app_tables.notices.search(finding=f):
+        if n["watch"] is not None:
+            keep[n["watch"].get_id()] = (bool(n["read"]), bool(n["saved"]), n["note"] or "")
+        n.delete()
+    match_finding(f)
+    for n in app_tables.notices.search(finding=f):
+        flags = keep.get(n["watch"].get_id()) if n["watch"] is not None else None
+        if flags:
+            n.update(read=flags[0], saved=flags[1], note=flags[2])
+
+
 def notice_dict(n):
     f = n["finding"]
     w = n["watch"]
@@ -111,12 +125,14 @@ def get_docket(which="all"):
                              "date": C.iso(d), "days": days, "finding_id": f.get_id(), "title": f["title"],
                              "ref": f["ref"], "address": f["address"] or "", "city_label": G.CITIES.get(f["city"], ""),
                              "topic_label": G.TOPIC_LABEL.get(f["topic"], ""), "body": "", "contact": "",
+                             "demo": bool(f["is_demo"]), "source": None, "line": "",
                              "key": "%s-%s" % (kind, f.get_id())})
     soon.sort(key=lambda e: e["date"])
     watches = [w for w in app_tables.watches.search(user=me)]
     papers = list(app_tables.papers.search(tables.order_by("published", ascending=False)))
     week = [p for p in papers if p["published"] is not None and (R.today() - p["published"]).days <= 7]
-    return {"which": which, "items": items, "counts": counts, "soon": soon[:5],
+    from . import Follow
+    return {"which": which, "news": Follow.news_for(me), "items": items, "counts": counts, "soon": soon[:5],
             "watches": len(watches), "active_watches": len([w for w in watches if w["active"] is not False]),
             "week_pages": sum(int(p["pages"] or 0) for p in week), "week_papers": len(week),
             "total_pages": sum(int(p["pages"] or 0) for p in papers)}

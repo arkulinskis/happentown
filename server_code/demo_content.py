@@ -1064,3 +1064,121 @@ SAMPLE_WATCHES: list = [
      "address": "Nometņu iela 47", "lat": 56.9405, "lng": 24.0795, "radius": 500, "role": "landlord",
      "topics": ["housing", "short_term", "permits", "zoning", "budget", "trees", "heritage"]},
 ]
+
+
+# ------------------------------------------------------------------ Files that move on: request, decision, works
+# {d-20} / {d+12} in a text becomes the printed date that many days from the day the demo is loaded ({..:gen}, {..:dat}: Latvian endings).
+_T1 = ("20.11 - Occupation du domaine public : café-terrasse au 4466, rue Saint-Denis\n"
+       "Le conseil prend acte du dossier 1260000417, une demande de Bistro Belle Heure inc. pour un café-terrasse de 22 places devant le "
+       "4466, rue Saint-Denis. La demande est transmise à la Direction du développement du territoire pour analyse.")
+_T2 = ("20.14 - Travaux de trottoir : rue Duluth Est\n"
+       "La réfection des trottoirs de la rue Duluth Est, entre la rue Saint-Denis et la rue Saint-Hubert, sera réalisée du {d-60} au {d-18}. "
+       "L'accès piéton aux commerces est maintenu.")
+_T3 = ("20.05 - Occupation du domaine public : café-terrasse au 4466, rue Saint-Denis\n"
+       "Dossier 1260000417 : le conseil accorde à Bistro Belle Heure inc. un permis pour un café-terrasse de 14 places devant le 4466, rue "
+       "Saint-Denis, au lieu des 22 places demandées. La terrasse ferme à 23 h.")
+_T4 = ("20.08 - Travaux : avenue du Mont-Royal Est\n"
+       "Le remplacement de la conduite de gaz sous l'avenue du Mont-Royal Est, entre la rue Saint-Denis et la rue Saint-Hubert, se fait du "
+       "{d-12} au {d+45}. Une voie reste ouverte en direction ouest.")
+_T5 = ("40.02 - Usage conditionnel : restaurant au 4390, rue Saint-Denis\n"
+       "Le conseil étudie la demande de Cantine Mirabelle inc. pour ouvrir un restaurant de 40 places au rez-de-chaussée du 4390, rue Saint-Denis. "
+       "Les observations écrites sont reçues au secrétariat d'arrondissement jusqu'au {d+10}. Le conseil se prononcera à la séance du {d+20}.")
+_T6 = ("42.01 - Premier projet de règlement P-26-041\n"
+       "Adopter en première lecture le projet de règlement P-26-041 visant la transformation de l'ancien garage d'autobus de la rue Jarry Est, "
+       "et mandater l'Office de consultation publique de Montréal pour tenir une consultation publique.")
+_L1 = ("3. Smilšu iela 14, naktsklubs\n"
+       "Komisija saņēma iesniegumu par alkohola tirdzniecību Smilšu ielā 14 līdz plkst. 4.00. Iesniegums nodots izskatīšanai domei.")
+_L2 = ("7. Tērbatas iela 33, būvniecības lieta BIS-BL-000000-0417\n"
+       "Saņemts iesniegums par veikala pārbūvi par kafejnīcu ar 30 vietām Tērbatas ielā 33. Būvvalde izskata projekta dokumentāciju.")
+_L3 = ("4. Tērbatas iela 33, būvniecības lieta BIS-BL-000000-0417\n"
+       "Izsniegta būvatļauja veikala pārbūvei par kafejnīcu ar 30 vietām Tērbatas ielā 33. Darbus drīkst sākt pēc projektēšanas nosacījumu izpildes.")
+_L4 = ("9. Tērbatas iela, siltumtrases remonts\n"
+       "Siltumtrases remonts Tērbatas ielā posmā no Bruņinieku ielas līdz Ģertrūdes ielai notiek no {d-10:gen} līdz {d+32:dat}. "
+       "Gājējiem ietve atvērta abās pusēs.")
+
+PAPERS += [
+    {"key": "mtl-plateau-early", "city": "mtl", "body": "Conseil d'arrondissement du Plateau-Mont-Royal", "kind": "minutes",
+     "title": "Procès-verbal de la séance ordinaire du conseil d'arrondissement", "title_en": "Minutes of an earlier borough council meeting",
+     "days_ago": 76, "pages": 188, "lang": "fr", "text": "ARRONDISSEMENT DU PLATEAU-MONT-ROYAL\nProcès-verbal\n\n" + _T1 + "\n\n" + _T2 + "\n"},
+    {"key": "mtl-council-early", "city": "mtl", "body": "Conseil municipal de Montréal", "kind": "minutes",
+     "title": "Procès-verbal de l'assemblée ordinaire du conseil municipal", "title_en": "Minutes of the city council's regular meeting",
+     "days_ago": 62, "pages": 240, "lang": "fr", "text": "VILLE DE MONTRÉAL\nCONSEIL MUNICIPAL\nProcès-verbal\n\n" + _T6 + "\n"},
+    {"key": "mtl-plateau-latest", "city": "mtl", "body": "Conseil d'arrondissement du Plateau-Mont-Royal", "kind": "minutes",
+     "title": "Procès-verbal de la séance extraordinaire du conseil d'arrondissement", "title_en": "Minutes of the borough council's special meeting",
+     "days_ago": 1, "pages": 58, "lang": "fr",
+     "text": "ARRONDISSEMENT DU PLATEAU-MONT-ROYAL\nProcès-verbal\n\n" + _T3 + "\n\n" + _T4 + "\n\n" + _T5 + "\n"},
+    {"key": "rix-buvvalde-early", "city": "rix", "body": "Rīgas Būvvalde", "kind": "register",
+     "title": "Saņemto iesniegumu reģistrs", "title_en": "Register of requests received", "days_ago": 70, "pages": 64, "lang": "lv",
+     "text": "RĪGAS BŪVVALDE\nSaņemto iesniegumu reģistrs\n\n" + _L1 + "\n\n" + _L2 + "\n"},
+    {"key": "rix-buvvalde-latest", "city": "rix", "body": "Rīgas Būvvalde", "kind": "register",
+     "title": "Izsniegto būvatļauju un darbu reģistrs", "title_en": "Register of permits issued and works", "days_ago": 1, "pages": 72, "lang": "lv",
+     "text": "RĪGAS BŪVVALDE\nIzsniegto būvatļauju un darbu reģistrs\n\n" + _L3 + "\n\n" + _L4 + "\n"},
+]
+
+
+def _body(text):
+    return text.split("\n", 1)[1]
+
+
+_SEC = "Secrétariat d'arrondissement du Plateau-Mont-Royal"
+_PL = "Le Plateau-Mont-Royal"
+FINDINGS += [
+    {"paper": "mtl-plateau-early", "ref": "HT-MTL-0401", "title": "Terrace for 22 seats requested at 4466 Rue Saint-Denis",
+     "summary": "Bistro Belle Heure inc. asked for a 22-seat terrace in front of 4466 Rue Saint-Denis. The council sent the request on for review.",
+     "topic": "terraces", "status": "requested", "address": "4466 Rue Saint-Denis", "lat": 45.5241, "lng": -73.5812, "borough": _PL, "page": 41,
+     "excerpt": _body(_T1), "hit": "une demande de Bistro Belle Heure inc. pour un café-terrasse de 22 places devant le 4466, rue Saint-Denis",
+     "facts": [["File", "1260000417"], ["Applicant", "Bistro Belle Heure inc."], ["Seats", "22"]], "action": "", "contact": _SEC},
+    {"paper": "mtl-plateau-early", "ref": "HT-MTL-0402", "title": "Sidewalks rebuilt on Rue Duluth Est",
+     "summary": "The sidewalks of Rue Duluth Est are rebuilt between Rue Saint-Denis and Rue Saint-Hubert. People on foot keep access to the shops.",
+     "topic": "roadworks", "status": "scheduled", "address": "Rue Duluth Est between Rue Saint-Denis and Rue Saint-Hubert", "lat": 45.5200, "lng": -73.5764,
+     "borough": _PL, "page": 47, "excerpt": _body(_T2), "hit": "La réfection des trottoirs de la rue Duluth Est, entre la rue Saint-Denis et la rue Saint-Hubert, sera réalisée du {d-60} au {d-18}",
+     "facts": [["Works", "Sidewalks, both sides"]], "action": "", "contact": _SEC},
+    {"paper": "mtl-council-early", "ref": "HT-MTL-0403", "title": "First reading of the plan for the bus garage on Rue Jarry Est",
+     "summary": "The city council passed draft bylaw P-26-041 at first reading. It asked the public consultation office to hold a consultation on turning the former bus garage on Rue Jarry Est to new uses.",
+     "topic": "zoning", "status": "proposed", "address": "Rue Jarry Est, former bus garage site", "lat": 45.5468, "lng": -73.6196,
+     "borough": "Villeray–Saint-Michel–Parc-Extension", "page": 88, "excerpt": _body(_T6), "hit": "Adopter en première lecture le projet de règlement P-26-041",
+     "facts": [["Draft bylaw", "P-26-041"]], "action": "", "contact": "Office de consultation publique de Montréal"},
+    {"paper": "mtl-plateau-latest", "ref": "HT-MTL-0470", "title": "Terrace at 4466 Rue Saint-Denis granted with 14 seats",
+     "summary": "The council gave Bistro Belle Heure inc. a permit for 14 terrace seats, not the 22 it asked for. The terrace closes at 23:00.",
+     "topic": "terraces", "status": "granted", "address": "4466 Rue Saint-Denis", "lat": 45.5241, "lng": -73.5812, "borough": _PL, "page": 12,
+     "excerpt": _body(_T3), "hit": "le conseil accorde à Bistro Belle Heure inc. un permis pour un café-terrasse de 14 places devant le 4466, rue Saint-Denis, au lieu des 22 places demandées",
+     "facts": [["File", "1260000417"], ["Seats", "14"], ["Closes", "23:00"]], "action": "", "contact": _SEC},
+    {"paper": "mtl-plateau-latest", "ref": "HT-MTL-0471", "title": "Gas main replaced under Avenue du Mont-Royal Est",
+     "summary": "The gas main under Avenue du Mont-Royal Est is being replaced between Rue Saint-Denis and Rue Saint-Hubert. One lane stays open westbound.",
+     "topic": "roadworks", "status": "scheduled", "address": "Avenue du Mont-Royal Est between Rue Saint-Denis and Rue Saint-Hubert", "lat": 45.5259, "lng": -73.5789,
+     "borough": _PL, "page": 19, "excerpt": _body(_T4), "hit": "Une voie reste ouverte en direction ouest",
+     "facts": [["Traffic", "One lane open, westbound"]], "action": "Plan your deliveries around the open lane.", "contact": _SEC},
+    {"paper": "mtl-plateau-latest", "ref": "HT-MTL-0472", "title": "Restaurant with 40 seats asked for at 4390 Rue Saint-Denis",
+     "summary": "Cantine Mirabelle inc. wants to open a 40-seat restaurant on the ground floor of 4390 Rue Saint-Denis. Written comments are open and the council has not decided.",
+     "topic": "permits", "status": "under_review", "address": "4390 Rue Saint-Denis", "lat": 45.5236, "lng": -73.5806, "borough": _PL, "page": 33,
+     "excerpt": _body(_T5), "hit": "la demande de Cantine Mirabelle inc. pour ouvrir un restaurant de 40 places au rez-de-chaussée du 4390, rue Saint-Denis",
+     "facts": [["Applicant", "Cantine Mirabelle inc."], ["Seats", "40"]], "deadline_in_days": 10, "hearing_in_days": 20,
+     "action": "Write to the borough secretary before the last day for comments, or come to the sitting.", "contact": _SEC},
+    {"paper": "rix-buvvalde-early", "ref": "HT-RIX-0481", "title": "Later alcohol hours asked for at Smilšu iela 14",
+     "summary": "A request came in to sell alcohol at Smilšu iela 14 until 04:00. It was passed to the city council.",
+     "topic": "liquor", "status": "requested", "address": "Smilšu iela 14", "lat": 56.9501, "lng": 24.1072, "borough": "Vecrīga", "page": 8,
+     "excerpt": _body(_L1), "hit": "iesniegumu par alkohola tirdzniecību Smilšu ielā 14 līdz plkst. 4.00", "facts": [["Hours asked for", "Until 04:00"]],
+     "action": "", "contact": "Rīgas Būvvalde"},
+    {"paper": "rix-buvvalde-early", "ref": "HT-RIX-0482", "title": "Shop at Tērbatas iela 33 to become a 30-seat café",
+     "summary": "A request came in to turn a shop at Tērbatas iela 33 into a café with 30 seats. The building authority is looking at the plans.",
+     "topic": "permits", "status": "requested", "address": "Tērbatas iela 33", "lat": 56.9583, "lng": 24.1297, "borough": "Centrs", "page": 21,
+     "excerpt": _body(_L2), "hit": "iesniegums par veikala pārbūvi par kafejnīcu ar 30 vietām Tērbatas ielā 33",
+     "facts": [["Building case", "BIS-BL-000000-0417"], ["Seats", "30"]], "action": "", "contact": "Rīgas Būvvalde"},
+    {"paper": "rix-buvvalde-latest", "ref": "HT-RIX-0550", "title": "Permit issued for the café at Tērbatas iela 33",
+     "summary": "The building authority issued a permit to turn the shop at Tērbatas iela 33 into a 30-seat café. Work may start once the design conditions are met.",
+     "topic": "permits", "status": "granted", "address": "Tērbatas iela 33", "lat": 56.9583, "lng": 24.1297, "borough": "Centrs", "page": 14,
+     "excerpt": _body(_L3), "hit": "Izsniegta būvatļauja veikala pārbūvei par kafejnīcu ar 30 vietām Tērbatas ielā 33",
+     "facts": [["Building case", "BIS-BL-000000-0417"], ["Seats", "30"]], "action": "", "contact": "Rīgas Būvvalde"},
+    {"paper": "rix-buvvalde-latest", "ref": "HT-RIX-0551", "title": "Heating pipes repaired on Tērbatas iela",
+     "summary": "Heating pipes on Tērbatas iela are under repair between Bruņinieku iela and Ģertrūdes iela. The sidewalk stays open on both sides.",
+     "topic": "roadworks", "status": "scheduled", "address": "Tērbatas iela between Bruņinieku iela and Ģertrūdes iela", "lat": 56.9580, "lng": 24.1305,
+     "borough": "Centrs", "page": 37, "excerpt": _body(_L4), "hit": "Gājējiem ietve atvērta abās pusēs", "facts": [["Sidewalk", "Open on both sides"]],
+     "action": "", "contact": "Rīgas Būvvalde"},
+]
+
+# One fictional correction, so people see what a correction looks like.
+CORRECTIONS: list = [
+    {"ref": "HT-MTL-0470", "field": "summary", "days_ago": 0, "reason": "The clerk read the number of seats again.",
+     "old": "The council gave Bistro Belle Heure inc. a permit for 18 terrace seats, not the 22 it asked for. The terrace closes at 23:00.",
+     "new": "The council gave Bistro Belle Heure inc. a permit for 14 terrace seats, not the 22 it asked for. The terrace closes at 23:00."},
+]

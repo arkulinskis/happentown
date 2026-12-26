@@ -10,8 +10,14 @@ from . import common as C
 from . import Gazette as G
 from . import Docket
 from . import DemoData
+from . import Lifetime
 
 MAX_WATCHES = 12
+MAX_UNLOCKED = 60  # with the one-time unlock
+
+
+def max_watches(user):
+    return MAX_UNLOCKED if Lifetime.unlocked(user) else MAX_WATCHES
 
 
 def watch_dict(w):
@@ -34,7 +40,7 @@ def list_watches():
     DemoData.ensure_loaded()
     me = C.require_user()
     rows = app_tables.watches.search(tables.order_by("created", ascending=True), user=me)
-    return {"watches": [watch_dict(w) for w in rows], "samples": samples(), "max": MAX_WATCHES}
+    return {"watches": [watch_dict(w) for w in rows], "samples": samples(), "max": max_watches(me), "free_max": MAX_WATCHES}
 
 
 def samples():
@@ -107,8 +113,9 @@ def save_watch(data, watch_id=None):
             return C.fail("That watch isn't yours.")
         w.update(**clean)
     else:
-        if len(app_tables.watches.search(user=me)) >= MAX_WATCHES:
-            return C.fail("You can keep up to %d watches. Remove one first." % MAX_WATCHES)
+        top = max_watches(me)
+        if len(app_tables.watches.search(user=me)) >= top:
+            return dict(C.fail("You can keep up to %d watches. Remove one first." % top), locked=top == MAX_WATCHES)
         if C.rate_limited("save_watch", 40, 3600):
             return C.fail("That's a lot of watches in one hour. Please try again later.")
         w = app_tables.watches.add_row(user=me, created=C.now(), active=True, is_demo=False, **clean)
@@ -126,8 +133,9 @@ def add_sample_watch(key):
         return C.fail("That example isn't available.")
     for w in app_tables.watches.search(user=me, name=s["name"]):
         return C.ok(watch=watch_dict(w), found=len(app_tables.notices.search(watch=w)), existed=True)
-    if len(app_tables.watches.search(user=me)) >= MAX_WATCHES:
-        return C.fail("You can keep up to %d watches. Remove one first." % MAX_WATCHES)
+    top = max_watches(me)
+    if len(app_tables.watches.search(user=me)) >= top:
+        return dict(C.fail("You can keep up to %d watches. Remove one first." % top), locked=top == MAX_WATCHES)
     p = G.find_place(s["city"], s["address"])
     w = app_tables.watches.add_row(user=me, created=C.now(), active=True, is_demo=False, city=s["city"],
                                    name=s["name"], address=s["address"], lat=s["lat"], lng=s["lng"],

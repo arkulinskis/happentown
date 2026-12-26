@@ -176,7 +176,7 @@ as_user(ana)
 d0 = call("get_docket")
 assert d0["items"] == [] and d0["watches"] == 0
 lw = call("list_watches")
-assert lw["watches"] == [] and len(lw["samples"]) == len(D.SAMPLE_WATCHES) and lw["max"] == 12
+assert lw["watches"] == [] and len(lw["samples"]) == len(D.SAMPLE_WATCHES) and lw["free_max"] == 12
 bad(call("locate", "paris", "Rue de Rivoli"))
 bad(call("locate", "mtl", "x"))
 bad(call("locate", "mtl", "Some Street That Does Not Exist"))
@@ -290,6 +290,177 @@ as_user(ana)
 dk = call("get_docket")
 assert dk["counts"]["all"] > 0, "watches are re-judged after a reload"
 
+# ---------------------------------------------------------------------------------- New Dawn: the seven new pages
+def seed_real():
+    """Two real papers with one file number, and one real finding at the same address without the number."""
+    today = now.date()
+    P = lambda key, ago, url: T.papers.add_row(city="mtl", body="Conseil d'arrondissement", kind="minutes", title="Procès-verbal %s" % key, title_en="", key=key,
+                                               published=today - dt.timedelta(days=ago), pages=10, source_url=url, lang="fr", text="", reader="rules",
+                                               findings_count=1, created=now, is_demo=False)
+    a, b = P("real-a", 40, "https://example.com/a.pdf"), P("real-b", 3, "https://example.com/b.pdf")
+    add = M["Reader"].add_finding
+    base = dict(topic="terraces", address="4500 Rue Saint-Denis", lat=45.5243, lng=-73.5815, borough="Le Plateau-Mont-Royal", page=2, summary="s")
+    x = add(a, dict(base, title="A terrace is requested", status="requested", excerpt="Dossier 1269999001 : une demande de terrasse.", hit="une demande de terrasse"))
+    y = add(b, dict(base, title="A terrace is granted", status="granted", excerpt="Dossier 1269999001 : la terrasse est accordée du 1er mai 2027 au 31 octobre 2027.",
+                    hit="la terrasse est accordée", deadline=today + dt.timedelta(days=5)))
+    z = add(b, dict(base, title="Another notice there", status="under_review", excerpt="Une affaire au 4500, rue Saint-Denis.", hit="Une affaire"))
+    return x, y, z
+
+
+as_user(None)
+E = anvil.server.ENDPOINTS
+blk = call("get_block")
+assert blk["demo"] and len(blk["flags"]) == len(M["Street"].BLOCK_REFS) and any(f["starts"] for f in blk["flags"]), blk
+# a demo file from request to decision, by number; same address elsewhere is only "may be"
+c = ok(call("get_case", "HT-MTL-0401"))
+assert c["trail"]["decided"] and c["trail"]["outcome_ref"] == "HT-MTL-0470" and c["trail"]["outcome"].startswith("Granted"), c["trail"]
+c = ok(call("get_case", "HT-MTL-0417"))
+assert c["trail"]["outcome"] == "No decision found yet." and c["case"]["source"]["sentence"] and c["howto"]["steps"]
+c = ok(call("get_case", "HT-RIX-0481"))
+assert not c["trail"]["decided"] and [m["ref"] for m in c["trail"]["maybe"]] == ["HT-RIX-0503"], c["trail"]
+c = ok(call("get_case", "HT-RIX-0482"))
+assert c["trail"]["outcome_ref"] == "HT-RIX-0550"
+assert "HT-MTL-0403" in [s["ref"] for s in ok(call("get_case", "HT-MTL-0460"))["trail"]["steps"]]
+c = ok(call("get_case", "HT-MTL-0472"))["case"]
+assert "observations" in c["deadline_line"] and "{d" not in c["excerpt"] + T.papers.get(key="mtl-plateau-latest")["text"], c["deadline_line"]
+assert ok(call("get_case", "HT-MTL-0470"))["corrections"][0]["demo"]
+for ref in ("HT-MTL-0471", "HT-MTL-0402", "HT-RIX-0551"):
+    s, e, line = M["Sources"].work_dates(T.findings.get(ref=ref))
+    assert s and e and s < e and line, ref
+assert len(ok(call("get_steps"))["guides"]) == sum(len(x) for x in M["HowTo"].GUIDES.values())
+
+# the street page: demo papers never on it
+d = ok(call("street_letter", "mtl", "4466 Rue Saint-Denis"))
+assert d["items"] == [] and d["total"] == 0 and d["not_covered"]
+bad(call("street_letter", "mtl", "12 Nowhere Road"))
+assert ok(call("street_letter", "mtl", "12 Nowhere Road", 45.52, -73.58))["exact"]
+x, y, z = seed_real()
+d = ok(call("street_letter", "mtl", "4466 Rue Saint-Denis"))
+assert d["total"] == 3 and not any(i["demo"] for i in d["items"]) and d["entered"]
+t = ok(call("get_case", x["ref"]))["trail"]
+assert [s["ref"] for s in t["steps"]] == [x["ref"], y["ref"]] and [m["ref"] for m in t["maybe"]] == [z["ref"]] and t["decided"]
+assert ok(call("get_case", z["ref"]))["trail"]["outcome"] == "No decision found yet.", "an address match never decides"
+
+# borough pages
+hoods = call("list_hoods")["cities"]
+assert next(h for h in hoods[0]["hoods"] if h["slug"] == "le-plateau-mont-royal")["count"] == 3, hoods
+h = ok(call("get_hood", "mtl", "le-plateau-mont-royal"))
+assert len(h["items"]) == 3 and not any(i["demo"] for i in h["items"]) and h["next"] == ""
+assert ok(call("get_hood", "mtl", "le-plateau-mont-royal", h["prev"]))["items"] == []
+assert all(i["demo"] for i in ok(call("get_hood", "mtl", "le-plateau-mont-royal", "", True))["items"])
+bad(call("get_hood", "mtl", "atlantis"))
+page = M["Weekly"].week_page("mtl", "le-plateau-mont-royal")
+assert page.status == 200 and "og:title" in page.body and "fictional" not in page.body and "https://example.com/b.pdf" in page.body
+assert M["Weekly"].week_page("mtl", "<script>").status == 404
+assert "Nothing in these seven days" in M["Weekly"].week_page_dated("rix", "vecriga", "2020-01-07").body
+
+# a misreading: one tap, no name kept; the correction is public
+r = ok(call("report_misreading", x["ref"], "summary"))
+ok(call("add_report_detail", r["report"], "It was 12 seats"))
+bad(call("report_misreading", x["ref"], "nonsense"))
+as_user(ana)
+bad(call("add_report_detail", r["report"], "not mine"))
+for fn in (("list_misreadings",), ("correct_finding", x["ref"], {}), ("close_misreading", r["report"]), ("get_for_correction", x["ref"]),
+           ("weekly_mail_state",), ("weekly_mail_preview",), ("weekly_mail_switch", True), ("weekly_mail_send",)):
+    assert denied(*fn), fn
+as_user(admin)
+m = call("list_misreadings")
+assert m["open"] == 1 and m["items"][0]["detail"] == "It was 12 seats" and "email" not in json.dumps(m)
+ok(call("get_for_correction", x["ref"]))
+bad(call("correct_finding", x["ref"], {"summary": "s"}))
+bad(call("correct_finding", x["ref"], {"excerpt": "changed"}), "the quoted passage can't be edited")
+ok(call("correct_finding", x["ref"], {"summary": "12 seats are asked for."}, "Read again", False, r["report"]))
+ok(call("correct_finding", x["ref"], {"summary": "Twelve seats."}, "A name was printed", True))
+cs = ok(call("get_case", x["ref"]))["corrections"]
+assert len(cs) == 2 and all(k["hidden"] and not k["old"] for k in cs) and call("list_misreadings")["open"] == 0, cs
+
+# follow a file: something new shows once
+as_user(ana)
+n0 = len(call("get_docket")["news"])
+ok(call("follow_case", x["ref"]))
+assert len(call("get_docket")["news"]) == n0
+M["Reader"].add_finding(T.papers.get(key="real-b"), dict(title="The terrace is refused after all", topic="terraces", status="refused", address="", lat=None, lng=None,
+                                                         borough="", page=1, summary="s", excerpt="Dossier 1269999001 refusé.", hit="refusé"))
+nw = call("get_docket")["news"]
+assert len(nw) == n0 + 1 and nw[0]["new"] == 1, nw
+ok(call("see_follow", x["ref"]))
+assert len(call("get_docket")["news"]) == n0
+as_user(bob)
+assert call("list_follows")["files"] == [], "following is private"
+as_user(ana)
+ok(call("unfollow", x["ref"]))
+
+# the calendar address
+url = ok(call("make_feed"))["url"]
+key = url.rsplit("/", 1)[1]
+r = E["/calendar/:key"](key=key)
+assert r.status == 200 and "BEGIN:VCALENDAR" in r.body and ana["email"] not in r.body and all(len(k.encode()) <= 75 for k in r.body.split("\r\n"))
+ok(call("make_feed"))
+assert E["/calendar/:key"](key=key).status == 404 and E["/calendar/:key"](key="").status == 404
+ok(call("stop_feed"))
+assert call("get_feed")["url"] == ""
+
+# the weekly view
+wk = ok(call("get_week"))
+assert wk["watch"] and [s["key"] for s in wk["sections"]] == ["terraces", "roadworks", "liquor", "rivals"], wk
+assert any(s["items"] for s in wk["sections"])
+assert M["Weekly"].csv_line(["=1+1", 'a"b']) == '"\'=1+1","a""b"'
+as_user(bob)
+assert (call("get_week", wk["watch"]["id"])["watch"] or {}).get("id") != wk["watch"]["id"], "nobody opens another person's watch"
+bad(call("week_csv", wk["watch"]["id"]))
+as_user(ana)
+ok(call("set_weekly", True))
+as_user(admin)
+bad(call("weekly_mail_send"), "off until switched on")
+M["common"].set_setting("weekly_mail", {})
+bad(call("weekly_mail_switch", True, "Addanapp, 1 Main Street"), "preview first")
+ok(call("weekly_mail_preview"))
+bad(call("weekly_mail_switch", True, ""))
+ok(call("weekly_mail_switch", True, "Addanapp, 1 Main Street, Montréal"))
+SENT = []
+import anvil.email  # noqa: E402
+_send, anvil.email.send = anvil.email.send, lambda **k: SENT.append(k)
+assert ok(call("weekly_mail_send"))["sent"] == 1 and SENT[0]["to"] == ana["email"] and "ictional" not in SENT[0]["text"] and "1 Main Street" in SENT[0]["text"], SENT
+assert ok(call("weekly_mail_send"))["sent"] == 0, "one mail a week"
+stop = SENT[0]["text"].split("/weekly/stop/")[1].split()[0]
+assert E["/weekly/stop/:key"](key=stop).status == 200 and not T.member_prefs.get(user=ana)["weekly"]
+anvil.email.send = _send
+ok(call("weekly_mail_switch", False))
+
+# clients
+as_user(ana)
+c1 = ok(call("save_client", "Maple Homes", "", 500))["client"]
+r = ok(call("add_places", c1["id"], "mtl", "4466 Rue Saint-Denis\n4466 Rue Saint-Denis\n9 Unknown Lane"))
+assert r["added"] == 2 and r["unknown"] == 1
+g = ok(call("get_client", c1["id"], "365"))
+assert g["findings"] > 0 and g["places"][1]["placed"] is False, g
+ok(call("set_place_pin", g["places"][1]["id"], 45.52, -73.58))
+bad(call("set_place_pin", g["places"][1]["id"], 0, 0))
+f = ok(call("client_csv", c1["id"], "365"))
+assert "Fictional example" in f["csv"] and "4466 Rue Saint-Denis" in f["csv"]
+as_user(bob)
+for fn in (("get_client", c1["id"]), ("client_csv", c1["id"]), ("delete_client", c1["id"]), ("add_places", c1["id"], "mtl", "x y z"),
+           ("set_place_pin", g["places"][1]["id"], 45.52, -73.58), ("delete_place", g["places"][1]["id"]), ("save_client", "Hers", "", 300, c1["id"])):
+    bad(call(*fn), fn)
+# with payments on, the free edges hold and nothing public closes
+_un, M["Lifetime"].unlocked = M["Lifetime"].unlocked, lambda *a, **k: False
+as_user(ana)
+assert call("save_client", "Second", "", 300).get("locked") and call("add_places", c1["id"], "mtl", "1 Rue Masson\n2 Rue Masson").get("locked")
+assert call("week_csv", wk["watch"]["id"]).get("locked") and call("get_week", "", wk["prev"]).get("locked") and ok(call("get_week"))
+assert call("street_letters", "mtl", "1 Rue Masson").get("locked") and ok(call("client_csv", c1["id"]))
+as_user(None)
+for fn in (("street_letter", "mtl", "1 Rue Masson"), ("get_case", x["ref"]), ("get_steps",), ("get_hood", "mtl", "outremont")):
+    ok(call(*fn), fn)
+M["Lifetime"].unlocked = _un
+as_user(ana)
+assert len(ok(call("street_letters", "mtl", "1 Rue Masson\n9 Unknown Lane"))["unknown"]) == 1
+ok(call("delete_client", c1["id"]))
+assert len(T.client_places.search()) == 0
+for r in list(T.findings.search(is_demo=False)) + list(T.papers.search(is_demo=False)):
+    for n in T.notices.search(finding=r) if "excerpt" in dict(r) else []:
+        n.delete()
+    r.delete()
+
 # ---------------------------------------------------------------------------------- the morning run's upload door
 def post(body, key):
     anvil.server.request.headers = {"X-Intake-Key": key} if key else {}
@@ -349,7 +520,7 @@ assert "email" in r["tables"]["users"] and "title" in r["tables"]["findings"] an
 
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
-PUBLIC = {"log_client_error", "get_me", "session_ping", "submit_feedback", "get_meta", "get_stats", "get_record", "get_case", "get_paper", "get_map", "get_hearings", "case_ics", "draft_letter", "legal_state", "legal_accept", "lifetime_status", "lifetime_confirm", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm"}
+PUBLIC = {"log_client_error", "get_me", "session_ping", "submit_feedback", "get_meta", "get_stats", "get_record", "get_case", "get_paper", "get_map", "get_hearings", "case_ics", "draft_letter", "legal_state", "legal_accept", "lifetime_status", "lifetime_confirm", "get_steps", "report_misreading", "add_report_detail", "get_corrections", "find_address", "street_letter", "get_block", "list_hoods", "get_hood", "subscription_status", "subscription_confirm", "items_status", "items_checkout", "items_confirm"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue
