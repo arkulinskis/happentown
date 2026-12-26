@@ -141,7 +141,9 @@
       api.map.on('blur', function () { api.map.scrollWheelZoom.disable(); });
       if (api.picking) picking(); else draw();
       setTimeout(function () { if (api.map) api.map.invalidateSize(); }, 200);
-    }).catch(function () {
+    }).catch(function (e) {
+      if (api.dead) return;
+      console.warn('map: ' + (e && e.stack || e));
       el.classList.add('ht-map-failed');
       el.setAttribute('data-msg', 'The map could not load. The list still works.');
     });

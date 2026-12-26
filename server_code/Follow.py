@@ -17,6 +17,7 @@ from . import Gazette as G
 from . import Sources as S
 
 MAX_FOLLOWS = 200
+BUILDING = ("permits", "zoning", "heritage", "housing")  # one building file can be read under any of these
 
 
 def _step(o, certain, why, here):
@@ -24,6 +25,11 @@ def _step(o, certain, why, here):
     return {"id": o.get_id(), "ref": o["ref"] or "", "date": C.iso(o["published"]), "status": o["status"] or "",
             "status_label": G.STATUS_LABEL.get(o["status"], o["status"] or ""), "title": o["title"] or "",
             "certain": certain, "why": why, "here": here, "source": S.source_of(o, p), "demo": bool(o["is_demo"])}
+
+
+def _alike(a, b):
+    """Roadworks in front of a door are not the café's terrace file, even with the same address."""
+    return a == b or a in BUILDING and b in BUILDING
 
 
 def trail(f, rows=None):
@@ -42,7 +48,7 @@ def trail(f, rows=None):
             steps[-1]["number_line"] = line
             if o["status"] in S.DECIDED:
                 decided.append(o)
-        elif key and o["paper"] != f["paper"] and S.address_key(o) == key:
+        elif key and o["paper"] != f["paper"] and S.address_key(o) == key and _alike(o["topic"], f["topic"]):
             maybe.append(_step(o, False, "Same address in another paper", False))
     steps.sort(key=lambda s: (s["date"] or "", s["status"] in S.DECIDED))
     maybe.sort(key=lambda s: s["date"] or "")
