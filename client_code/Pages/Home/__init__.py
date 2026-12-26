@@ -58,7 +58,7 @@ class Home(HomeTemplate):
         self.no_soon.visible = not d["soon"]
         self.week_label.text = ("The reader went through %s pages in %s this week, %s pages in all." % (
             ht.thousands(d["week_pages"]), state.plural(d["week_papers"], "paper"), ht.thousands(d["total_pages"]))
-            if d["week_papers"] else "No new papers this week. %s pages in the record so far." % ht.thousands(d["total_pages"]))
+            if d["week_papers"] else "Only marked example papers so far." if not d["total_pages"] else "No new papers this week. %s pages in the record so far." % ht.thousands(d["total_pages"]))
 
     def _filter_click(self, sender, **event_args):
         self.which = sender.tag.key

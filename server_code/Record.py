@@ -111,7 +111,8 @@ def get_stats():
     DemoData.ensure_loaded()
     papers = list(app_tables.papers.search())
     out = {"pages": sum(int(p["pages"] or 0) for p in papers), "papers": len(papers),
-           "findings": len(app_tables.findings.search()), "cities": {}}
+           "findings": len(app_tables.findings.search()), "cities": {},
+           "real_pages": sum(int(p["pages"] or 0) for p in papers if not p["is_demo"])}   # the page shows only these: examples were never "read"
     for k, label in G.CITIES.items():
         mine = [p for p in papers if p["city"] == k]
         out["cities"][k] = {"label": label, "pages": sum(int(p["pages"] or 0) for p in mine), "papers": len(mine)}

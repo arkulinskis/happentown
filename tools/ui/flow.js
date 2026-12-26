@@ -46,7 +46,7 @@
     ok($('.ui-header .ui-btn.primary'), 'landing: Get started in the header');
     ok($('.ex .ex-mark') && /Saint-Denis/.test($('.ex-mark').textContent) && $('.ex-stamp'), 'landing: the exhibit (highlighted sentence + stamp)');
     ok($$('.lp-verdict-list .ht-stamp').length === 3, 'landing: three verdict stamps');
-    await until(() => /pages read/.test($('.hn-hero').textContent), 'page counter');
+    await until(() => /pages (are )?read/.test($('.hn-hero').textContent), 'page counter');
     ok(true, 'landing: pages-read counter from the record');
 
     // ---- the record, as a visitor

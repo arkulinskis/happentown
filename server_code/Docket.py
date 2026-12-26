@@ -130,6 +130,7 @@ def get_docket(which="all"):
     soon.sort(key=lambda e: e["date"])
     watches = [w for w in app_tables.watches.search(user=me)]
     papers = list(app_tables.papers.search(tables.order_by("published", ascending=False)))
+    papers = [p for p in papers if not p["is_demo"]]   # the counts are about real papers only
     week = [p for p in papers if p["published"] is not None and (R.today() - p["published"]).days <= 7]
     from . import Follow
     return {"which": which, "news": Follow.news_for(me), "items": items, "counts": counts, "soon": soon[:5],

@@ -135,6 +135,7 @@ assert {c["key"] for c in meta["cities"]} == {"mtl", "rix"} and len(meta["topics
 stats = call("get_stats")
 assert M["DemoData"].state() == "loaded", "the demo loads on the first visit"
 assert stats["papers"] == len(D.PAPERS) and stats["findings"] == len(D.FINDINGS) and stats["pages"] > 1000
+assert stats["real_pages"] == 0, "fictional example papers are never counted as read"
 assert len(T.places.search()) == len(D.PLACES)
 rec = call("get_record", "mtl", "", "", "findings", 200)
 assert rec["total"] == len([f for f in D.FINDINGS if f["paper"].startswith("mtl")]) and rec["findings"]

@@ -31,8 +31,10 @@ class Landing(LandingTemplate):
         if me:
             state.set_attr(self.band_link, "href", "#watches")
         stats = state.call_quiet("get_stats")
-        if stats and stats.get("pages"):
-            self.pages_label.text = "%s pages read so far" % ht.thousands(stats["pages"])
+        if stats and stats.get("real_pages"):
+            self.pages_label.text = "%s pages read so far" % ht.thousands(stats["real_pages"])
+        elif stats:
+            self.pages_label.text = "You see marked examples until the first real pages are read"
         self.price_line.text = ("One payment, no monthly plan, opens the weekly view for every watch and room for many clients."
                                 if lifetime.gate_on() else "So is everything else at the moment.")
         self._table()
