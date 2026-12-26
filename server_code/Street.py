@@ -85,6 +85,8 @@ def street_letter(city, address, lat=None, lng=None, radius=500):
         if d is not None and d <= radius:
             hits.append((f, d))
     from . import Record as R
+    today = C.now().date()  # open comment days first, soonest first; then the newest papers
+    hits.sort(key=lambda x: (0, x[0]["deadline"].toordinal()) if x[0]["deadline"] and x[0]["deadline"] >= today else (1, -x[0]["published"].toordinal()))
     items = []
     for f, d in hits[:5]:  # five fit on one printed page
         b = R.finding_brief(f)

@@ -151,9 +151,9 @@ def _html(d, site):
         link = " <a href='%s' rel='noopener'>Official paper</a>" % e(s["url"], quote=True) if s["url"] else ""
         when = " · ".join(t for t in (x["deadline_text"], x["hearing_text"]) if t)
         out.append("<article><p class='s'>%s · %s · %s</p><h2><a href='%s/#case/%s'>%s</a></h2><p>%s</p>%s<blockquote lang='%s'><mark>%s</mark></blockquote>"
-                   "<p class='s'>%s, %s, %s.%s</p></article>" % (
+                   "<p class='s'>%s</p><p class='s'>%s, %s, %s.%s</p></article>" % (
                        e(x["topic_label"]), e(x["status_label"]), e(x["address"]), site, e(x["ref"], quote=True), e(x["title"]), e(x["summary"]),
-                       "<p><b>%s</b></p>" % e(when) if when else "", e(s["lang"], quote=True), e(s["sentence"]), e(s["body"]), e(s["page_text"]),
+                       "<p><b>%s</b></p>" % e(when) if when else "", e(s["lang"], quote=True), e(s["sentence"]), e(s["dates_text"]).replace("\n", "<br>"), e(s["body"]), e(s["page_text"]),
                        _human(s["published"]), link))
     nav = "<a href='%s/week/%s/%s/%s'>Seven days earlier</a>" % (site, d["city"], d["slug"], d["prev"])
     if d["next"]:
@@ -296,15 +296,15 @@ def mail_for(user, row, end):
             for b in [x for x in got[k] if not x["demo"]]:
                 n += 1
                 s = b["source"]
-                lines.append("- %s: %s (%s)\n  %s\n  The paper says: \"%s\"\n  %s, %s, %s %s\n  %s/#case/%s" % (
+                lines.append("- %s: %s (%s)\n  %s\n  The paper says: \"%s\"\n  %s%s, %s, %s %s\n  %s/#case/%s" % (
                     label, b["title"], b["distance_text"], " · ".join(t for t in (b["status_label"], b["deadline_text"], b["hearing_text"]) if t),
-                    s["sentence"], s["body"], s["page_text"], s["published"], s["url"], Street.site(), b["ref"]))
+                    s["sentence"], s["dates_text"].replace("\n", "\n  ") + "\n  " if s["dates_text"] else "", s["body"], s["page_text"], s["published"], s["url"], Street.site(), b["ref"]))
         parts.append("%s, %s\n%s" % (w["name"], w["address"], "\n\n".join(lines) or "Nothing entered the record inside this circle."))
     conf = C.get_setting("weekly_mail") or {}
     text = ("Your seven days to %s\n\n%s\n\nSummaries are written by a computer. Read the official paper before you act. Not legal advice.\n\n"
             "You get this because you said: \"%s\"\nStop it with one press: %s/_/api/weekly/stop/%s\n%s\n" % (
                 _human(C.iso(end)), "\n\n\n".join(parts) or "You have no active watch.", CONSENT, Street.site(), row["weekly_key"] or "", conf.get("postal", "")))
-    return "HappenTown: %d %s near your places" % (n, "paper" if n == 1 else "papers"), text
+    return "HappenTown: %d %s near your places" % (n, "finding" if n == 1 else "findings"), text
 
 
 def _mail_state():

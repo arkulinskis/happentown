@@ -16,7 +16,7 @@ class PlaceBlock(PlaceBlockTemplate):
         if not it["placed"]:
             self.line.text = "%s. This street isn't in our list, so nothing was checked. Put the pin on the building." % it["city_label"]
         else:
-            self.line.text = "%s. %s%s" % (where, state.plural(n, "paper") if n else "Nothing in the record for this circle and period",
+            self.line.text = "%s. %s%s" % (where, state.plural(n, "finding") if n else "Nothing in the record for this circle and period",
                                            "" if it["exact"] else ". Placed on its street, not on the exact building")
         self.pin_button.text = "Move the pin" if it["exact"] else "Put the pin on the building"
         state.set_control_attr(self.remove_button, "aria-label", "Remove " + it["address"])

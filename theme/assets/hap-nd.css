@@ -10,6 +10,7 @@
 .hn-say { margin: 6px 0; padding: 2px 0 2px 16px; border: 0; background: linear-gradient(var(--ht-highlight), var(--ht-highlight)) no-repeat 0 0 / 5px 100%; font: 500 1.08rem/1.55 var(--font-display); color: var(--c-ink); overflow-wrap: anywhere; }
 .hn-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: .9rem; font-weight: 600; }
 .ui .hn-links a { padding: 4px 0; }
+.anvil-role-hn-dates { white-space: pre-line; font-size: .9rem; color: var(--c-muted); margin: 0 0 6px; }
 .hn-say .anvil-label, .hn-src summary .anvil-label, .hn-links .anvil-label, .hn-unclear .anvil-label, .hn-qr figcaption .anvil-label { display: inline; }
 
 /* shared words */

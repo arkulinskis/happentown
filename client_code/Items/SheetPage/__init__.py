@@ -26,7 +26,7 @@ class SheetPage(SheetPageTemplate):
         self.none.text = ("Nothing found. No paper we read names a place in this circle. That is not a statement that the city decided nothing here."
                           if it["entered"] else "Nothing to show: this page only prints real papers, and there are none for this city yet.")
         more = it["total"] - len(it["items"])
-        self.rest.text = "%s more in this circle: open the address below." % state.plural(more, "paper is", "papers are") if more > 0 else ""
+        self.rest.text = "%s in this circle: open the address below." % state.plural(more, "more finding", "more findings") if more > 0 else ""
         self.rest.visible = more > 0
         self.missing.text = ". ".join(it["not_covered"]) + "." + ("" if it["exact"] else " The address was placed on its street, not on the exact building.")
         self.made.text = "Made with HappenTown from public council papers. The city didn't send it. The official paper decides; this is not legal advice."

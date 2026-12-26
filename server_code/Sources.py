@@ -67,6 +67,18 @@ def date_sentence(f, day, paper=None):
     return ""
 
 
+def dates_text(f, sentence):
+    """For a comment day or a hearing that the quoted sentence doesn't print: the sentence that does, or an honest line."""
+    out = []
+    for key, what in (("deadline", "The day for comments"), ("hearing", "The day of the hearing")):
+        day = f[key]
+        if not isinstance(day, dt.date) or prints_date(sentence, day):
+            continue
+        line = date_sentence(f, day)
+        out.append("%s: %s" % (what, line) if line else "%s isn't printed in this passage. Check it in the paper." % what)
+    return "\n".join(out)
+
+
 def source_of(f, paper):
     """The evidence for one finding, for every place that shows its summary."""
     sentence = f["hit"] or f["excerpt"] or ""
@@ -76,7 +88,7 @@ def source_of(f, paper):
             "paper_id": paper.get_id() if paper is not None else "", "paper": (paper["title"] if paper is not None else "") or "",
             "body": (paper["body"] if paper is not None else "") or "",
             "published": C.iso(paper["published"]) if paper is not None else C.iso(f["published"]),
-            "url": (paper["source_url"] if paper is not None else "") or ""}
+            "url": (paper["source_url"] if paper is not None else "") or "", "dates_text": dates_text(f, sentence)}
 
 
 def file_numbers(f):

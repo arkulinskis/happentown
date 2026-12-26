@@ -76,7 +76,7 @@ class Landing(LandingTemplate):
         words = ht.long_date(self.day)
         self.day_label.text = "Today" if self.day == self.today else words
         state.set_attr(self.slider, "aria-valuetext", words)
-        self.count_label.text = "%s inside the %s's circle" % (state.plural(len(near), "paper"), {"cafe": "café", "hotel": "hotel", "home": "home"}[self.key])
+        self.count_label.text = "%s inside the %s's circle" % (state.plural(len(near), "finding"), {"cafe": "café", "hotel": "hotel", "home": "home"}[self.key])
         self.flags_panel.items = sorted(near, key=lambda f: f["filed"], reverse=True)
 
     def slide(self, event):

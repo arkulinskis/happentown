@@ -11,4 +11,4 @@ class HoodLink(HoodLinkTemplate):
         super().__init__(**properties)
         it = self.item
         state.set_attr(self.link, "href", router.href("hood", it["city"], it["slug"]))
-        self.count.text = state.plural(it["count"], "paper") + " this week" if it["count"] else "quiet this week"
+        self.count.text = state.plural(it["count"], "finding") + " this week" if it["count"] else "quiet this week"
